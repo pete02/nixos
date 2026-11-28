@@ -35,6 +35,8 @@
           General = {
             Country = "FI";
           };
+          Rank.BandModifier6Ghz = 2.0;
+
         };
       };
 
@@ -50,7 +52,7 @@
       boot.extraModprobeConfig = ''
         options cfg80211 ieee80211_regdom="FI"
       '';
-
+    
       networking.networkmanager.wifi.powersave = false;
       networking.networkmanager.ensureProfiles = {
         environmentFiles = [config.sops.templates."wifi-env".path];
