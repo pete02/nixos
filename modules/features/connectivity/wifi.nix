@@ -35,7 +35,7 @@
           General = {
             Country = "FI";
           };
-          Rank.BandModifier6Ghz = 2.0;
+          Rank.BandModifier6GHz = 3.0;
 
         };
       };
