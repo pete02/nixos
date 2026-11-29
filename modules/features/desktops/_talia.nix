@@ -46,8 +46,20 @@ in {
           ${monitorConfig}
 
           ${lib.optionalString (builtins.length config.desktop.monitors > 1) ''
-            hl.bind("SUPER + LEFT", hl.dsp.window.move({ workspace = 1 }))
-            hl.bind("SUPER + RIGHT", hl.dsp.window.move({ workspace = 2 }))
+            local function move_window_relative(delta)
+              return function()
+                local ws = hl.get_active_workspace()
+                if not ws then return end
+                local max_workspaces = #hl.get_monitors()
+                local target = math.max(1, math.min(ws.id + delta, max_workspaces))
+                if target ~= ws.id then
+                  hl.dispatch(hl.dsp.window.move({ workspace = target }))
+                end
+              end
+            end
+
+            hl.bind("SUPER + LEFT", move_window_relative(-1))
+            hl.bind("SUPER + RIGHT", move_window_relative(1))
           ''}
           hl.bind("SUPER + C", hl.dsp.exec_cmd("hyprctl dispatch movecursor 1720 720"))
           hl.bind("SUPER + N", hl.dsp.exec_cmd("/home/pete/wallpapers/switch.sh"))

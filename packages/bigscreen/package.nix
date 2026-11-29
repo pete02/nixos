@@ -49,9 +49,9 @@ mkKdeDerivation {
       --replace-fail @CMAKE_INSTALL_FULL_LIBEXECDIR@ "${plasma-workspace}/libexec"
   '';
 
-  extraCmakeFlags = [ (lib.cmakeBool "QT_FIND_PRIVATE_MODULES" true) ];
+  extraCmakeFlags = [(lib.cmakeBool "QT_FIND_PRIVATE_MODULES" true)];
 
-  extraNativeBuildInputs = [ pkg-config ];
+  extraNativeBuildInputs = [pkg-config];
 
   extraBuildInputs = [
     qtmultimedia
@@ -77,12 +77,12 @@ mkKdeDerivation {
 
   dontQmlLint = true;
 
-  passthru.providedSessions = [ "plasma-bigscreen-wayland" ];
+  passthru.providedSessions = ["plasma-bigscreen-wayland"];
 
   # 26.05 has no generated license data for this package, so set meta here.
   meta = {
     description = "Plasma shell for TVs";
     homepage = "https://invent.kde.org/plasma/plasma-bigscreen";
-    license = with lib.licenses; [ gpl2Plus lgpl2Plus ];
+    license = with lib.licenses; [gpl2Plus lgpl2Plus];
   };
 }

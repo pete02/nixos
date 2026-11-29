@@ -67,7 +67,8 @@ in {
     };
     environment.systemPackages = with pkgs; [
       via
-      xdpyinfo xeyes
+      xdpyinfo
+      xeyes
     ];
 
     dev = {

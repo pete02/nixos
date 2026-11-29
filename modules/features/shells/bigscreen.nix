@@ -70,7 +70,7 @@ in {
     options.shells.plasma-bigscreen = {
       enable = lib.mkEnableOption "Plasma Bigscreen desktop";
       enableKdeConnect = lib.mkEnableOption "Enable KDE connect";
-    };  
+    };
     imports = [../../../packages/bigscreen/module.nix];
 
     config = lib.mkIf cfg.enable {

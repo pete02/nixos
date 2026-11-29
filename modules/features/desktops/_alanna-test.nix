@@ -103,7 +103,7 @@ in {
     };
 
     # mDNS, so the phone can discover the Pi
-    networking.firewall.allowedUDPPorts = [ 5353 ];
+    networking.firewall.allowedUDPPorts = [5353];
 
     # Start the receiver with the Plasma session
     environment.etc."xdg/autostart/fcast-receiver-kiosk.desktop".source = let
