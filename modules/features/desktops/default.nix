@@ -44,6 +44,7 @@
         ./_raysha.nix
         ./_talia.nix
         ./_alanna.nix
+        ./_tress.nix
         ./_alanna-test.nix
       ]
       ++ (with self.nixosModules; [
