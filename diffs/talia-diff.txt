@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 <<< /nix/var/nix/profiles/system-44-link
 >>> /nix/var/nix/profiles/system-45-link
+=======
+<<< /nix/var/nix/profiles/system-46-link
+>>> /nix/var/nix/profiles/system-47-link
+>>>>>>> 5bfff2d3 (Rebuild on talia: 2026-11-29 13:49:23)
 Version changes:
 [C.]  #1  electron            45.4.1 -> 43.8.12, 45.4.1
 [C.]  #2  electron-unwrapped  45.4.1 -> 43.8.12, 45.4.1

@@ -93,7 +93,7 @@ in {
     #fingerprint stuff
     services.fprintd.enable = true;
     security.polkit.enable = true;
-
+    services.gnome.gnome-keyring.enable = true;
     security.pam.services.login.fprintAuth = false;
 
     environment.systemPackages = with pkgs; [
