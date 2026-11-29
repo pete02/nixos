@@ -87,6 +87,12 @@ in {
     common-tools.books = true;
     common-tools.school = true;
 
+    #fingerprint stuff
+    services.fprintd.enable = true;
+    security.polkit.enable = true;
+
+    security.pam.services.login.fprintAuth = false;
+
     environment.systemPackages = with pkgs; [
       via
       moonlight-qt
