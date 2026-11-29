@@ -34,6 +34,7 @@ in {
       common-tools = true;
       hyprland = {
         enable = true;
+        autoLogin = false;
         headlessOutputs =
           lib.optionals config.shells.hyprland.headless
           (map (m: m.output) config.desktop.monitors);

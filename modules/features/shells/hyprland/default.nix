@@ -75,7 +75,11 @@ in {
   in {
     options.shells.hyprland = {
       enable = lib.mkEnableOption "Hyprland desktop";
-
+      autoLogin = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Autologin to the desktop";
+      };
       extraConfig = lib.mkOption {
         type = lib.types.lines;
         default = "";
@@ -119,7 +123,7 @@ in {
         displayManager = {
           enable = true;
           backend = "greetd";
-          autoLogin = true;
+          autoLogin = cfg.autoLogin;
           sessionCommand = "${hyprlandPkg}/bin/start-hyprland";
         };
       })

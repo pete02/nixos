@@ -1,17 +1,4 @@
-<<<<<<< HEAD
-<<< /nix/var/nix/profiles/system-44-link
->>> /nix/var/nix/profiles/system-45-link
-=======
-<<< /nix/var/nix/profiles/system-46-link
->>> /nix/var/nix/profiles/system-47-link
->>>>>>> 5bfff2d3 (Rebuild on talia: 2026-11-29 13:49:23)
-Version changes:
-[C.]  #1  electron            45.4.1 -> 43.8.12, 45.4.1
-[C.]  #2  electron-unwrapped  45.4.1 -> 43.8.12, 45.4.1
-Added packages:
-[A.]  #1  gcr                                                              3.41.2, 4.4.1
-[A+]  #2  gnome-keyring                                                    50.0
-[A.]  #3  security-wrapper-gnome-keyring-daemon-x86_64-unknown-linux-musl  <none>
-[A.]  #4  unit-gcr-ssh-agent.service                                       <none>
-[A.]  #5  unit-gcr-ssh-agent.socket                                        <none>
-Closure size: 1886 -> 1892 (25 paths added, 19 paths removed, delta +6, disk usage +10.3MiB).
+<<< /nix/var/nix/profiles/system-49-link
+>>> /nix/var/nix/profiles/system-50-link
+No version or selection state changes.
+Closure size: 1892 -> 1892 (7 paths added, 7 paths removed, delta +0, disk usage +80B).
