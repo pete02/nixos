@@ -6,7 +6,7 @@ keys:
   - &eris age1rkj3yaj9j0c4a060n4zdvqdtkk9454hdtmah5qaxk0z4skphgvmqj80g7y
   - &alanna age1yc7vmamask45de0ymjryn7hlwm33zee3qtcnw3dhygtrhpjxdamqs2m3wv
   - &talia age1p30qhvkef26fdzu6gkx4ktm9u4fskm594t9ef7rzjas0h3mv9c9sqg6lm9
-  - &tress age1gshv8vkakgjrpxl6samw2hchgmrp2euw2rsaqxv0aa3v355g3gsqpgl5ze
+  - &tress age1vhzxw8s7g7e4a38rzt4trplhyu00r9jpcqf8k76u47u8efz4py9qrlxeny
 
 creation_rules:
   - path_regex: secrets/.*\.yaml$
