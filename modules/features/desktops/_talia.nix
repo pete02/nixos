@@ -92,6 +92,7 @@ in {
     security.polkit.enable = true;
 
     security.pam.services.login.fprintAuth = false;
+    services.hyprpolkitagent.enable = true;
 
     environment.systemPackages = with pkgs; [
       via
