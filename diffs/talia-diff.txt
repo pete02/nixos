@@ -1,8 +1,8 @@
-<<< /nix/var/nix/profiles/system-42-link
->>> /nix/var/nix/profiles/system-43-link
+<<< /nix/var/nix/profiles/system-44-link
+>>> /nix/var/nix/profiles/system-45-link
 Version changes:
-[C.]  #1  systemd-minimal-libs  262.2 x2 -> 262.2 x2, 262.2-dev
+[C.]  #1  electron            45.4.1 -> 43.8.12, 45.4.1
+[C.]  #2  electron-unwrapped  45.4.1 -> 43.8.12, 45.4.1
 Added packages:
-[A+]  #1  hyprpolkitagent  0.2.0
-[A.]  #2  sdbus-cpp        2.2.1
-Closure size: 1880 -> 1883 (21 paths added, 18 paths removed, delta +3, disk usage +2.0MiB).
+[A+]  #1  bitwarden-desktop  2026.11.0
+Closure size: 1883 -> 1886 (16 paths added, 13 paths removed, delta +3, disk usage +519.3MiB).

@@ -99,6 +99,7 @@ in {
     environment.systemPackages = with pkgs; [
       via
       moonlight-qt
+      pkgs.bitwarden-desktop
       hyprpolkitagent
     ];
 
