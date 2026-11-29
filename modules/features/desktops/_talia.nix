@@ -34,7 +34,6 @@ in {
       common-tools = true;
       hyprland = {
         enable = true;
-        autoLogin = false;
         headlessOutputs =
           lib.optionals config.shells.hyprland.headless
           (map (m: m.output) config.desktop.monitors);
@@ -94,13 +93,12 @@ in {
     #fingerprint stuff
     services.fprintd.enable = true;
     security.polkit.enable = true;
-    services.gnome.gnome-keyring.enable = true;
-    security.pam.services.login.fprintAuth = false;
+
+    security.pam.services.login.fprintAuth = true;
 
     environment.systemPackages = with pkgs; [
       via
       moonlight-qt
-      pkgs.bitwarden-desktop
       hyprpolkitagent
     ];
 
