@@ -38,6 +38,9 @@ in {
           lib.optionals config.shells.hyprland.headless
           (map (m: m.output) config.desktop.monitors);
         extraConfig = ''
+          hl.on("hyprland.start", function()
+            hl.exec_cmd("${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent")
+          end)
           hl.config({
             misc = {
               force_default_wallpaper = 2,
@@ -92,11 +95,11 @@ in {
     security.polkit.enable = true;
 
     security.pam.services.login.fprintAuth = false;
-    services.hyprpolkitagent.enable = true;
 
     environment.systemPackages = with pkgs; [
       via
       moonlight-qt
+      hyprpolkitagent
     ];
 
     dev = {
