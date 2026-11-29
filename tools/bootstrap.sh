@@ -2,9 +2,9 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-KEY_DIR="/etc/sops/age"
+KEY_DIR="/mnt/etc/sops/age"
 ROOT_KEY="$KEY_DIR/keys.txt"
-ATTIC_NETRC="/etc/nix/attic.netrc"
+ATTIC_NETRC="/mnt/etc/nix/attic.netrc"
 
 if [[ $EUID -ne 0 ]]; then
   exec sudo -- "$0" "$@"
@@ -86,7 +86,7 @@ install -o root -g root -m 600 "$TEMP_KEY" "$ROOT_KEY"
 install -o "$USER_NAME" -g "$USER_GROUP" -m 600 "$TEMP_KEY" "$USER_KEY"
 
 # Install the Attic pull token in Nix netrc format.
-install -d -o root -g root -m 755 /etc/nix
+install -d -o root -g root -m 755 /mnt/etc/nix
 NETRC_TEMP="$TEMP_DIR/attic.netrc"
 
 {
@@ -126,4 +126,4 @@ fi
 
 echo "Attic authentication succeeded."
 echo "SOPS configuration and encrypted secrets were not modified."
-echo "run build with --option netrc-file /etc/nix/attic.netrc option"
+echo "run build with --option netrc-file /mnt/etc/nix/attic.netrc option"
