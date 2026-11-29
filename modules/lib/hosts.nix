@@ -8,6 +8,7 @@
     aria.buildServer = true;
     raysha.buildServer = true;
     talia.sshServer = true;
+    tress.sshServer = true;
     eris = {
       rpi = true;
       sshServer = true;

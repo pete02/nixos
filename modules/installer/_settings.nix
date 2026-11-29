@@ -3,7 +3,7 @@
   username = "pete";
   initialPassword = "Oma2026#rpi"; # change me
   sshKeys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII5ukVlkjndCUz16g+8ZJj8Qmr4gmrRzH2cteJYnFF7M raysha"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIUhsGsyfzomiVKseLnwXfcMHDZZl/uwo/FcFSDJPohE talia"
   ];
   timeZone = "UTC";
   locale = "en_US.UTF-8";
