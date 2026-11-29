@@ -9,5 +9,9 @@ Version changes:
 [C.]  #1  electron            45.4.1 -> 43.8.12, 45.4.1
 [C.]  #2  electron-unwrapped  45.4.1 -> 43.8.12, 45.4.1
 Added packages:
-[A+]  #1  bitwarden-desktop  2026.11.0
-Closure size: 1883 -> 1886 (16 paths added, 13 paths removed, delta +3, disk usage +519.3MiB).
+[A.]  #1  gcr                                                              3.41.2, 4.4.1
+[A+]  #2  gnome-keyring                                                    50.0
+[A.]  #3  security-wrapper-gnome-keyring-daemon-x86_64-unknown-linux-musl  <none>
+[A.]  #4  unit-gcr-ssh-agent.service                                       <none>
+[A.]  #5  unit-gcr-ssh-agent.socket                                        <none>
+Closure size: 1886 -> 1892 (25 paths added, 19 paths removed, delta +6, disk usage +10.3MiB).
