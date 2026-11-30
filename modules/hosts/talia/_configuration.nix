@@ -26,7 +26,7 @@
   nixbuilder.cache.client.enable = true;
   nixos-management.gitops.enable = true;
   common-tools.books = true;
-  
+
   samba.clients.server.enable = true;
   samba.clients.timelock.enable = true;
 

@@ -88,7 +88,7 @@ in {
     };
 
     common-tools.books = true;
-    
+
     environment.systemPackages = with pkgs; [
       via
       moonlight-qt
