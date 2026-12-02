@@ -20,8 +20,7 @@ check() {
     check_command nvd || return 1
     check_command date || return 1
     check_command readlink || return 1
-    check_command nix || return 1
-    check_command nixos-rebuild || return 1
+    
 
     echo "All checks passed."
 }

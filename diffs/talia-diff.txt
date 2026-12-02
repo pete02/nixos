@@ -1,13 +1,4 @@
-<<< /nix/var/nix/profiles/system-50-link
->>> /nix/var/nix/profiles/system-51-link
-Version changes:
-[C.]  #1  electron            43.8.12, 45.4.1 -> 45.4.1
-[C.]  #2  electron-unwrapped  43.8.12, 45.4.1 -> 45.4.1
-Removed packages:
-[R-]  #1  bitwarden-desktop                                                2026.11.0
-[R.]  #2  gcr                                                              3.41.2, 4.4.1
-[R-]  #3  gnome-keyring                                                    50.0
-[R.]  #4  security-wrapper-gnome-keyring-daemon-x86_64-unknown-linux-musl  <none>
-[R.]  #5  unit-gcr-ssh-agent.service                                       <none>
-[R.]  #6  unit-gcr-ssh-agent.socket                                        <none>
-Closure size: 1892 -> 1883 (21 paths added, 30 paths removed, delta -9, disk usage -529.6MiB).
+<<< /nix/var/nix/profiles/system-53-link
+>>> /nix/var/nix/profiles/system-54-link
+No version or selection state changes.
+Closure size: 1883 -> 1883 (23 paths added, 23 paths removed, delta +0, disk usage +2.7KiB).
