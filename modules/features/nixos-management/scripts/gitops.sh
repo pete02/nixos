@@ -73,7 +73,7 @@ clean_stale_boot_temp() {
 report_boot_space() {
     echo "Boot space (${1}):"
     # df on /boot/firmware also triggers its automount.
-    df -h /boot /boot/firmware 2>&1 || true
+    df -h /boot 2>&1 || true
 }
 
 if [[ "${1:-}" == "--check" ]]; then
