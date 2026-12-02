@@ -66,6 +66,7 @@ hl.on("hyprland.start", function()
         "WAYLAND_DISPLAY XDG_CURRENT_DESKTOP " ..
         "HYPRLAND_INSTANCE_SIGNATURE XDG_SESSION_TYPE"
     )
+     hl.dsp.focus({ workspace = "1" })
 end)
 
 -- Application and window management
