@@ -1,4 +1,12 @@
-<<< /nix/var/nix/profiles/system-48-link
->>> /nix/var/nix/profiles/system-49-link
-No version or selection state changes.
-Closure size: 2819 -> 2819 (18 paths added, 18 paths removed, delta +0, disk usage +3.2KiB).
+<<< /nix/var/nix/profiles/system-62-link
+>>> /nix/var/nix/profiles/system-63-link
+Version changes:
+[U.]  #1  flatpak              1.18.4 -> 1.18.6
+[U.]  #2  nixos-system-raysha  27.05.20261129.e713fda x2 -> 27.05.20261201.c555305 x2
+[U.]  #3  nsncd                1.5.3 -> 1.6.0
+[U*]  #4  podman               6.1.4 x2, 6.1.4-man -> 6.2.1 x2, 6.2.1-man
+[U.]  #5  vips                 8.18.7 -> 8.18.8
+Removed packages:
+[R.]  #1  podman-tmpfiles-nixos  <none>
+[R.]  #2  runc                   1.6.0
+Closure size: 2787 -> 2785 (118 paths added, 120 paths removed, delta -2, disk usage -2.1MiB).
