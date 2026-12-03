@@ -54,13 +54,13 @@
 
   backups = {
     bitwarden = {
-      enable = false;
+      enable = true;
       dataDir = "/mnt/server/Serversetup/data/vaultwarden";
       containerName = "vaultwarden";
       rcloneConfigFile = config.sops.secrets.rclone-gdrive-config.path;
     };
     restic = {
-      enable = false;
+      enable = true;
       user = "root";
       repository = "sftp:eris-wg:/data/rpi/restic/aria";
       passwordSecret = "restic/aria";
