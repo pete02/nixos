@@ -104,14 +104,5 @@ in {
 
     # mDNS, so the phone can discover the Pi
     networking.firewall.allowedUDPPorts = [5353];
-
-    # Start the receiver with the Plasma session
-    environment.etc."xdg/autostart/fcast-receiver-kiosk.desktop".source = let
-      item = pkgs.makeDesktopItem {
-        name = "fcast-receiver-kiosk";
-        desktopName = "FCast Receiver";
-        exec = lib.getExe config.programs.fcast-receiver.package;
-      };
-    in "${item}/share/applications/fcast-receiver-kiosk.desktop";
   };
 }
