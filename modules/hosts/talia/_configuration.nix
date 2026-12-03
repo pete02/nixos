@@ -30,6 +30,11 @@
   samba.clients.server.enable = true;
   samba.clients.timelock.enable = true;
 
+  gaming = {
+    steam = true;
+    compatibility = true;
+  };
+
   desktop.desktop = "talia";
   desktop.monitors = [
     {
