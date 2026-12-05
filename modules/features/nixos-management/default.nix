@@ -181,7 +181,7 @@
           timerConfig = {
             OnBootSec = "5m";
             OnCalendar = "daily";
-            RandomizedDelaySec = "10m";
+            RandomizedDelaySec = "1h";
             Persistent = true;
           };
         };
