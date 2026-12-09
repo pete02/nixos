@@ -10,11 +10,6 @@
     options = {
       streaming.moonshine = {
         enable = lib.mkEnableOption "enables moonshine";
-        home = lib.mkOption {
-          type = lib.types.str;
-          description = "Where is the moonshine home set";
-          default = "/srv/moonashine";
-        };
       };
     };
     config = lib.mkIf config.streaming.moonshine.enable {
@@ -28,7 +23,7 @@
       hardware.uinput.enable = true;
       boot.kernelModules = ["uinput" "uhid"];
       services.udev.extraRules = ''
-        KERNEL=="uhid", SUBSYSTEM=="misc", GROUP="input", MODE="0660"
+        KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput", GROUP="uinput", MODE="0660"
       '';
 
       users.users.pete.extraGroups = lib.mkAfter [
