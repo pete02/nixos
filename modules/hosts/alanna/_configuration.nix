@@ -15,6 +15,7 @@
     wifi = {
       enable = true;
       Ssid = "Pete";
+      force6ghz = true;
     };
   };
 
