@@ -16,6 +16,7 @@
       enable = true;
       Ssid = "Pete";
       force6ghz = true;
+      bssid6ghz= "8E:78:48:EE:3F:A3";
     };
   };
 
