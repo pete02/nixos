@@ -1,4 +1,5 @@
-<<< /nix/var/nix/profiles/system-78-link
->>> /nix/var/nix/profiles/system-79-link
-No version or selection state changes.
-Closure size: 2267 -> 2267 (3 paths added, 3 paths removed, delta +0, disk usage -16B).
+<<< /nix/var/nix/profiles/system-80-link
+>>> /nix/var/nix/profiles/system-81-link
+Added packages:
+[A.]  #1  moonshine-steam-debug  <none>
+Closure size: 2267 -> 2268 (8 paths added, 7 paths removed, delta +1, disk usage +768B).
