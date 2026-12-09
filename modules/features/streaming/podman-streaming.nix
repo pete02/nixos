@@ -128,6 +128,7 @@
       security.rtkit.enable = lib.mkForce false;
       networking.resolvconf.enable = false;
       environment.etc."resolv.conf".enable = lib.mkForce false;
+      systemd.services."sunshine-${name}".environment.DISPLAY = ":0";
 
       environment.etc = {
         "hosts".enable = lib.mkForce false;
