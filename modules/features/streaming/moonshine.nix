@@ -3,6 +3,7 @@
     config,
     lib,
     inputs,
+    pkgs,
     ...
   }: {
     imports = [inputs.moonshine.nixosModules.default];
@@ -49,12 +50,21 @@
             {
               title = "Steam";
               command = [
-                "/run/current-system/sw/bin/steam"
-                "-steamos3"
-                "steam://open/bigpicture"
-              ];
-              precommand = [
-                 ["/usr/bin/bash" "-c" "export HOME=${config.streaming.moonshine.home}"]
+                (pkgs.writeShellScript "moonshine-steam-debug" ''
+                  {
+                    echo "=== Identity ==="
+                    id
+                    echo "=== Environment ==="
+                    env | sort
+                    echo "=== Home directories ==="
+                    getent passwd moonshine
+                    ls -ld "$HOME" "$HOME/.local" /home/pete /home/pete/.local 2>&1
+                  } >&2
+
+                  exec /run/current-system/sw/bin/steam \
+                    -steamos3 \
+                    steam://open/bigpicture
+                '')
               ];
               steam_integration = true;
               stdout = "journal";
