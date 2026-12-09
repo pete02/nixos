@@ -10,7 +10,7 @@
         enable = true;
         gamescopeSession.enable = true;
       };
-
+      programs.xwayland.enable = true;
       nixpkgs.config.packageOverrides = pkgs: {
         steam = pkgs.steam.override {
           extraPkgs = pkgs:

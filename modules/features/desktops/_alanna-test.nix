@@ -94,6 +94,16 @@ in {
     # tv-ui's pointer websocket creates a uinput device
     hardware.uinput.enable = true;
     users.users.${config.username}.extraGroups = ["uinput"];
+    
+    environment.etc."xdg/kwinrc".text = ''
+      [Xwayland]
+      XwaylandEisNoPrompt=true
+    '';
+
+    environment.etc."xdg/kwalletrc".text = ''
+      [Wallet]
+      Enabled=false
+    '';
 
     # Sound
     services.pipewire = {
