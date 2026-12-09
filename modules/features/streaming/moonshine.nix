@@ -42,7 +42,7 @@
 
       services.moonshine = {
         enable = true;
-        user = "pete";
+        user = "moonshine";
 
         settings = {
           application = [
@@ -53,7 +53,6 @@
                 "-steamos3"
                 "steam://open/bigpicture"
               ];
-
               steam_integration = true;
               stdout = "journal";
               stderr = "journal";
