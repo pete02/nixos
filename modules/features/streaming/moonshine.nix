@@ -44,14 +44,33 @@
       services.moonshine = {
         enable = true;
         user = "moonshine";
-        settings.application = [
-          {
-            title = "Steam";
-            command = [ "/run/current-system/sw/bin/steam" "-steamos3" "steam://open/bigpicture" ];
-            steam_integration = true;
-          }
-        ];
-        openFirewall = true;  # the upstream module has this; check its docs for the interface-restricted variant
+
+        settings = {
+          application = [
+            {
+              title = "Steam";
+              command = [
+                "/run/current-system/sw/bin/steam"
+                "-steamos3"
+                "steam://open/bigpicture"
+              ];
+              steam_integration = true;
+            }
+          ];
+
+          ui.allowed_networks = [
+            "127.0.0.1/32"
+            "::1/128"
+            "192.168.88.0/24"
+          ];
+        };
+
+        openFirewall = true;
+      };
+
+      networking.firewall = {
+        allowedTCPPorts = [ 47990 ];
+        allowedUDPPorts = [ 47990 ];
       };
     };
   };
