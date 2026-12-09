@@ -1,8 +1,12 @@
 {...}:{
   flake.nixosModules.streaming-moonshine ={
-    config
+    config,
+    lib,
+    ...
   }:{
-
+    options={
+      streaming.moonshine.enable= lib.mkEnableOption "enables moonshine";
+    };
     config={
       gaming = {
         steam = true;
