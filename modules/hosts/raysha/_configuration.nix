@@ -31,20 +31,15 @@
   samba.clients.server.enable = true;
   samba.clients.timelock.enable = true;
 
-  streaming.moonshine = {
-    enable = true;
-    home = "/var/lib/pete/pete";
-  };
-
   streaming.podman = {
-    enable = false;
+    enable = true;
     parentInterface = "enp12s0"; # aria's real NIC name
 
     containers.raysha = {
       ip = "192.168.88.3";
       persistentHome = true;
       exclusiveOutputs = true;
-      homePath = "/var/lib/pete";
+      homePath = "/home/pete";
       config = {
         system.stateVersion = "26.05";
         username = "pete";
