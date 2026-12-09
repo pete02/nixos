@@ -1,5 +1,4 @@
 {
-  self,
   inputs,
   lib,
   ...
@@ -62,7 +61,6 @@ in {
 
   flake.nixosModules.shells-bigscreen = {
     config,
-    pkgs,
     ...
   }: let
     cfg = config.shells.plasma-bigscreen;

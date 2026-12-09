@@ -33,7 +33,7 @@
 
   streaming.moonshine={
     enable=true;
-    home="/var/lib/pete";
+    home="/var/lib/pete/pete";
   };
 
   streaming.podman = {
