@@ -10,6 +10,7 @@
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi";
     sops-nix.url = "github:Mic92/sops-nix";
     shanocast.url = "github:rgerganov/shanocast";
+    moonshine.url = "github:hgaiser/moonshine";
   };
   inputs.vacuum-tube-src = {
     url = "github:shy1132/VacuumTube";

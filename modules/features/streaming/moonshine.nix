@@ -2,12 +2,16 @@
   flake.nixosModules.streaming-moonshine ={
     config,
     lib,
+    inputs,
     ...
   }:{
+
+    imports = [ inputs.moonshine.nixosModules.default];
+
     options={
       streaming.moonshine.enable= lib.mkEnableOption "enables moonshine";
     };
-    config={
+    config=  lib.mkIf config.streaming.moonshine.enable {
       gaming = {
         steam = true;
         rpcs3 = true;
@@ -28,7 +32,7 @@
           }
         ];
         # Opens the ports on these interfaces only; see Security below.
-        firewallInterfaces = [ "enp12s0" ];
+        #firewallInterfaces = [ "enp12s0" ];
       };
     };
   };

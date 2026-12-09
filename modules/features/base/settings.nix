@@ -10,6 +10,11 @@
         type = lib.types.str;
         description = "The username of the main user";
       };
+      id = lib.mkOption{
+        type=lib.types.int;
+        description = "user id";
+        default = 1000;
+      };
 
       hostname = lib.mkOption {
         type = lib.types.str;
@@ -32,6 +37,7 @@
       ];
       users.users.${config.username} = {
         isNormalUser = true;
+        uid = config.id;
         extraGroups = [
           "wheel"
           "seat"

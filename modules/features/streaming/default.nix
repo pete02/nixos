@@ -3,7 +3,7 @@
     imports = with self.nixosModules; [
       streaming-sunshine
       streaming-desktops
-      streanming-moonshine
+      streaming-moonshine
     ];
   };
 }
