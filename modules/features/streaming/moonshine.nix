@@ -55,6 +55,8 @@
                 "steam://open/bigpicture"
               ];
               steam_integration = true;
+              stdout = "journal";
+              stderr = "journal";
             }
           ];
 
