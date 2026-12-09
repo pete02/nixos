@@ -114,5 +114,30 @@ in {
 
     # mDNS, so the phone can discover the Pi
     networking.firewall.allowedUDPPorts = [5353];
+
+    # Pre-authorize RemoteDesktop (input emulation) in the portal permission
+    # store so the Bigscreen inputhandler and KDE Connect never prompt.
+    # See https://develop.kde.org/docs/administration/portal-permissions/
+    systemd.user.services.portal-preauthorize = {
+      description = "Pre-authorize RemoteDesktop portal access";
+      wantedBy = ["default.target"];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        Restart = "on-failure";
+        RestartSec = "2s";
+      };
+      script = ''
+        # "" matches host apps without an app_id; the named one is the
+        # inputhandler's desktop-file id when started as a Plasma app unit.
+        for app in "" org.kde.plasma.bigscreen.inputhandler; do
+          ${pkgs.glib}/bin/gdbus call --session \
+            --dest org.freedesktop.impl.portal.PermissionStore \
+            --object-path /org/freedesktop/impl/portal/PermissionStore \
+            --method org.freedesktop.impl.portal.PermissionStore.SetPermission \
+            kde-authorized true remote-desktop "$app" "['yes']"
+        done
+      '';
+    };
   };
 }
