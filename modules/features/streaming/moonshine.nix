@@ -42,7 +42,7 @@
 
       services.moonshine = {
         enable = true;
-        user = "moonshine";
+        user = "pete";
 
         settings = {
           application = [
