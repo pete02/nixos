@@ -1,5 +1,4 @@
-<<< /nix/var/nix/profiles/system-82-link
->>> /nix/var/nix/profiles/system-83-link
-Removed packages:
-[R.]  #1  moonshine-steam-debug  <none>
-Closure size: 2268 -> 2267 (7 paths added, 8 paths removed, delta -1, disk usage -952B).
+<<< /nix/var/nix/profiles/system-83-link
+>>> /nix/var/nix/profiles/system-84-link
+No version or selection state changes.
+Closure size: 2267 -> 2267 (3 paths added, 3 paths removed, delta +0, disk usage +16B).
