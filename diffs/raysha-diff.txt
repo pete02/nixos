@@ -1,4 +1,4 @@
-<<< /nix/var/nix/profiles/system-84-link
->>> /nix/var/nix/profiles/system-85-link
+<<< /nix/var/nix/profiles/system-85-link
+>>> /nix/var/nix/profiles/system-86-link
 No version or selection state changes.
-Closure size: 2267 -> 2267 (8 paths added, 8 paths removed, delta +0, disk usage -32B).
+Closure size: 2267 -> 2267 (8 paths added, 8 paths removed, delta +0, disk usage +8B).
