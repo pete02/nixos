@@ -51,21 +51,22 @@
               title = "Steam";
               command = [
                 (pkgs.writeShellScript "moonshine-steam-debug" ''
-                  {
-                    echo "=== Identity ==="
-                    id
-                    echo "=== Environment ==="
-                    env | sort
-                    echo "=== Home directories ==="
-                    getent passwd moonshine
-                    ls -ld "$HOME" "$HOME/.local" /home/pete /home/pete/.local 2>&1
-                  } >&2
+                  echo "=== Environment ===" >&2
+                  env | sort >&2
 
-                  exec /run/current-system/sw/bin/steam \
-                    -steamos3 \
-                    steam://open/bigpicture
+                  echo "=== Account ===" >&2
+                  id >&2
+                  getent passwd "$(id -un)" >&2
+
+                  echo "=== Paths ===" >&2
+                  printf 'HOME=%s\n' "$HOME" >&2
+                  printf 'XDG_DATA_HOME=%s\n' "''${XDG_DATA_HOME-}" >&2
+                  printf 'XDG_CONFIG_HOME=%s\n' "''${XDG_CONFIG_HOME-}" >&2
+
+                  sleep 30
                 '')
               ];
+
               steam_integration = true;
               stdout = "journal";
               stderr = "journal";
