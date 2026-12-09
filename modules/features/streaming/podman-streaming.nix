@@ -269,6 +269,7 @@
         "--systemd=always"
         "--device-cgroup-rule=c 13:* rmw"
         "--shm-size=1g"
+        "--env=PATH=/run/wrappers/bin:/run/current-system/sw/bin"
         "--pids-limit=0"
         # Keep tmpfs only for runtime paths, NOT /etc
         "--tmpfs=/run"
