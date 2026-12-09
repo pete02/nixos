@@ -36,6 +36,7 @@
         "video"
         "render"
         "uinput"
+        "moonshine"
       ];
 
       services.moonshine = {
