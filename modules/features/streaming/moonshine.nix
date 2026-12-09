@@ -48,11 +48,11 @@
             {
               title = "Steam";
               command = [
-                "/run/current-system/sw/bin/steam"
-                "-steamos3"
-                "steam://open/bigpicture"
+                "/run/current-system/sw/bin/sh"
+                "-c"
+                "sleep 5; exec /run/current-system/sw/bin/steam -steamos3 steam://open/bigpicture"
               ];
-              steam_integration = true;
+              steam_integration = false;
               stdout = "journal";
               stderr = "journal";
             }
