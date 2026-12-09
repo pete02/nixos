@@ -53,6 +53,9 @@
                 "-steamos3"
                 "steam://open/bigpicture"
               ];
+              precommand = [
+                 ["/usr/bin/bash" "-c" "export HOME=${config.streaming.moonshine.home}"]
+              ];
               steam_integration = true;
               stdout = "journal";
               stderr = "journal";
