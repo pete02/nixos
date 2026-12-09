@@ -3,7 +3,6 @@
     config,
     lib,
     inputs,
-    pkgs,
     ...
   }: {
     imports = [inputs.moonshine.nixosModules.default];
@@ -50,21 +49,9 @@
             {
               title = "Steam";
               command = [
-                (pkgs.writeShellScript "moonshine-steam-debug" ''
-                  echo "=== Environment ===" >&2
-                  env | sort >&2
-
-                  echo "=== Account ===" >&2
-                  id >&2
-                  getent passwd "$(id -un)" >&2
-
-                  echo "=== Paths ===" >&2
-                  printf 'HOME=%s\n' "$HOME" >&2
-                  printf 'XDG_DATA_HOME=%s\n' "''${XDG_DATA_HOME-}" >&2
-                  printf 'XDG_CONFIG_HOME=%s\n' "''${XDG_CONFIG_HOME-}" >&2
-
-                  sleep 30
-                '')
+                "/run/current-system/sw/bin/steam"
+                "-steamos3"
+                "steam://open/bigpicture"
               ];
 
               steam_integration = true;
