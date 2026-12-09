@@ -32,8 +32,14 @@
         uid = 1001; # pick a uid that's free on that host
         home = config.streaming.moonshine.home;
         createHome = true;
-        extraGroups = [ "input" "video" "render" ];
+        extraGroups = [ "input" "video" "render" "uinput" ];
       };
+
+      hardware.uinput.enable = true;
+      boot.kernelModules = [ "uinput" "uhid" ];
+      services.udev.extraRules = ''
+        KERNEL=="uhid", SUBSYSTEM=="misc", GROUP="input", MODE="0660"
+      '';
 
       services.moonshine = {
         enable = true;
