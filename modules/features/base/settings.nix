@@ -10,8 +10,8 @@
         type = lib.types.str;
         description = "The username of the main user";
       };
-      id = lib.mkOption{
-        type=lib.types.int;
+      id = lib.mkOption {
+        type = lib.types.int;
         description = "user id";
         default = 1000;
       };

@@ -93,7 +93,7 @@ in {
     # tv-ui's pointer websocket creates a uinput device
     hardware.uinput.enable = true;
     users.users.${config.username}.extraGroups = ["uinput"];
-    
+
     environment.etc."xdg/kwinrc".text = ''
       [Xwayland]
       XwaylandEisNoPrompt=true

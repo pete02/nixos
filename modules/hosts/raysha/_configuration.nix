@@ -31,9 +31,9 @@
   samba.clients.server.enable = true;
   samba.clients.timelock.enable = true;
 
-  streaming.moonshine={
-    enable=true;
-    home="/var/lib/pete/pete";
+  streaming.moonshine = {
+    enable = true;
+    home = "/var/lib/pete/pete";
   };
 
   streaming.podman = {

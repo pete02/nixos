@@ -1,20 +1,19 @@
-{...}:{
-  flake.nixosModules.streaming-moonshine ={
+{...}: {
+  flake.nixosModules.streaming-moonshine = {
     config,
     lib,
     inputs,
     ...
-  }:{
+  }: {
+    imports = [inputs.moonshine.nixosModules.default];
 
-    imports = [ inputs.moonshine.nixosModules.default];
-
-    options={
-      streaming.moonshine={
-        enable= lib.mkEnableOption "enables moonshine";
-        home=lib.mkOption {
-          type=lib.types.str;
-          description= "Where is the moonshine home set";
-          default= "/srv/moonashine";
+    options = {
+      streaming.moonshine = {
+        enable = lib.mkEnableOption "enables moonshine";
+        home = lib.mkOption {
+          type = lib.types.str;
+          description = "Where is the moonshine home set";
+          default = "/srv/moonashine";
         };
       };
     };
@@ -32,11 +31,11 @@
         uid = 1001; # pick a uid that's free on that host
         home = config.streaming.moonshine.home;
         createHome = true;
-        extraGroups = [ "input" "video" "render" "uinput" ];
+        extraGroups = ["input" "video" "render" "uinput"];
       };
 
       hardware.uinput.enable = true;
-      boot.kernelModules = [ "uinput" "uhid" ];
+      boot.kernelModules = ["uinput" "uhid"];
       services.udev.extraRules = ''
         KERNEL=="uhid", SUBSYSTEM=="misc", GROUP="input", MODE="0660"
       '';
@@ -71,8 +70,8 @@
       };
 
       networking.firewall = {
-        allowedTCPPorts = [ 47990 ];
-        allowedUDPPorts = [ 47990 ];
+        allowedTCPPorts = [47990];
+        allowedUDPPorts = [47990];
       };
     };
   };
