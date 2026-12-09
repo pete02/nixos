@@ -51,7 +51,7 @@
             steam_integration = true;
           }
         ];
-        # openFirewall = true;  # the upstream module has this; check its docs for the interface-restricted variant
+        openFirewall = true;  # the upstream module has this; check its docs for the interface-restricted variant
       };
     };
   };
