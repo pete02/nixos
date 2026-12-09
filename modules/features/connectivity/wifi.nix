@@ -50,7 +50,10 @@
         enable = true;
         settings = {
           General.Country = "FI";
-          Rank.BandModifier6GHz = lib.mkIf cfg.force6ghz 3.0;
+          Rank.BandModifier6GHz = 3.0;
+          Settings = {
+            AutoConnect = true;
+          };
         };
       };
 
