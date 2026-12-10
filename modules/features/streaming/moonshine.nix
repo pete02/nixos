@@ -49,7 +49,7 @@
               command = [
                 "/run/current-system/sw/bin/sh"
                 "-c"
-                "sleep 5; exec /run/current-system/sw/bin/steam -steamos3 steam://open/bigpicture"
+                "exec /run/current-system/sw/bin/steam -steamos3 steam://open/bigpicture"
               ];
               steam_integration = false;
               stdout = "journal";
