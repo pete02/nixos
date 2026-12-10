@@ -51,9 +51,6 @@
         settings = {
           General.Country = "FI";
           Rank.BandModifier6GHz = 3.0;
-          Settings = {
-            AutoConnect = true;
-          };
         };
       };
 
