@@ -24,9 +24,13 @@
       boot.kernelModules = ["uinput" "uhid"];
       services.udev.extraRules = ''
         KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput", GROUP="uinput", MODE="0660"
+        KERNEL=="uhid", SUBSYSTEM=="misc", OPTIONS+="static_node=uhid", GROUP="uinput", MODE="0660"
+
+        # hidraw nodes for pads Moonshine creates via uhid, so Steam can open them
+        SUBSYSTEM=="hidraw", DEVPATH=="*/uhid/*", GROUP="input", MODE="0660"
       '';
 
-      users.users.pete.extraGroups = lib.mkAfter [
+      users.users.${config.username}.extraGroups = lib.mkAfter [
         "input"
         "video"
         "render"
