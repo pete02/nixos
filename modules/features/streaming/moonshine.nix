@@ -48,9 +48,9 @@
               command = [
                 "/run/current-system/sw/bin/sh"
                 "-c"
-                "exec /run/current-system/sw/bin/steam -steamos3 steam://open/bigpicture"
+                "exec env nv SDL_JOYSTICK_HIDAPI=0 /run/current-system/sw/bin/steam -steamos3 steam://open/bigpicture"
               ];
-              steam_integration = false;
+              steam_integration = true;
               stdout = "journal";
               stderr = "journal";
             }
