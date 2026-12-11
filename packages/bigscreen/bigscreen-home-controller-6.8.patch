@@ -18,10 +18,10 @@ index ae06ab4c..bb38b618 100644
  
      spacing: 0
 diff --git a/containments/homescreen/package/contents/ui/main.qml b/containments/homescreen/package/contents/ui/main.qml
-index 4998afb6..fac29e97 100644
+index 4998afb6..8454e677 100644
 --- a/containments/homescreen/package/contents/ui/main.qml
 +++ b/containments/homescreen/package/contents/ui/main.qml
-@@ -29,6 +29,32 @@ ContainmentItem {
+@@ -29,6 +29,59 @@ ContainmentItem {
  
      property Item wallpaper
  
@@ -31,9 +31,36 @@ index 4998afb6..fac29e97 100644
 +    // automatic suppression block the controller on the home screen.
 +    readonly property bool shellInFront: homeOverlayWindow.visible
 +        || searchWindow.visible
-+        || !tasksModel.activeTask.valid
++        || !appInFront
++
++    // Whether an app window (not minimized, not Bigscreen's own) is active.
++    // Recomputed from model signals: a minimized window can stay the "active task".
++    property bool appInFront: false
++
++    function updateAppInFront() {
++        const idx = tasksModel.activeTask;
++        let inFront = false;
++        let appId = "";
++        if (idx.valid) {
++            appId = tasksModel.data(idx, TaskManager.AbstractTasksModel.AppId) || "";
++            const minimized = tasksModel.data(idx, TaskManager.AbstractTasksModel.IsMinimized);
++            inFront = !minimized && appId !== "org.kde.plasmashell";
++        }
++        if (inFront !== appInFront) {
++            console.log("bigscreen-controller: app in front:", inFront, "active:", appId || "(none)");
++        }
++        appInFront = inFront;
++    }
++
++    Connections {
++        target: tasksModel
++        function onActiveTaskChanged() { root.updateAppInFront(); }
++        function onDataChanged() { root.updateAppInFront(); }
++        function onCountChanged() { root.updateAppInFront(); }
++    }
 +
 +    function updateControllerSuppression() {
++        console.log("bigscreen-controller: ignore suppression:", shellInFront);
 +        if (shellInFront) {
 +            ControllerHandler.ControllerHandlerStatus.beginIgnoreSuppression();
 +        } else {
@@ -54,11 +81,24 @@ index 4998afb6..fac29e97 100644
      function configureWallpaper() {
          Plasmoid.internalAction("configure").trigger();
      }
-@@ -162,6 +188,7 @@ ContainmentItem {
+@@ -162,6 +215,8 @@ ContainmentItem {
      }
  
      Component.onCompleted: {
++        updateAppInFront();
 +        updateControllerSuppression();
          for (var i in Plasmoid.applets) {
              root.addApplet(Plasmoid.applets[i], -1, -1)
          }
+@@ -202,7 +257,10 @@ ContainmentItem {
+         function minimizeAllTasks() {
+             for (var i = 0; i < tasksModel.count; i++) {
+                 const idx = tasksModel.makeModelIndex(i);
+-                tasksModel.requestToggleMinimized(idx);
++                // Only minimize; toggling would restore apps that were already minimized
++                if (!tasksModel.data(idx, TaskManager.AbstractTasksModel.IsMinimized)) {
++                    tasksModel.requestToggleMinimized(idx);
++                }
+             }
+         }
+     }
