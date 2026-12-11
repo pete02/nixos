@@ -19,13 +19,6 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = lib.versions.majorMinor pkgs.kdePackages.plasma-workspace.version == "6.6";
-        message = "This Plasma Bigscreen flake targets Plasma 6.6; this host has ${pkgs.kdePackages.plasma-workspace.version}.";
-      }
-    ];
-
     services.desktopManager.plasma6.enable = true;
 
     # Registers the session only; the display manager and login stay your choice

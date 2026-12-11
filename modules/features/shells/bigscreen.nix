@@ -59,7 +59,7 @@ in {
     pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
   };
 
-  flake.nixosModules.shells-bigscreen = {config, ...}: let
+  flake.nixosModules.shells-bigscreen = {config,pkgs, ...}: let
     cfg = config.shells.plasma-bigscreen;
   in {
     options.shells.plasma-bigscreen = {
@@ -70,6 +70,7 @@ in {
 
     config = lib.mkIf cfg.enable {
       programs.plasma-bigscreen.enable = true;
+      programs.plasma-bigscreen.package = pkgs.kdePackages.plasma-bigscreen;
       programs.kdeconnect.enable = cfg.enableKdeConnect;
       displayManager = {
         enable = true;
