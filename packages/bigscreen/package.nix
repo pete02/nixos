@@ -41,6 +41,9 @@ mkKdeDerivation {
     hash = "sha256-uPSARK25QiAIOWiQQJrPtirrIJbDQwzy+9MnqC3DnaU=";
   };
 
+  # Stops the home menu from leaving controller capture stuck on a manual setting
+  patches = [./bigscreen-auto-capture.patch];
+
   postPatch = ''
     substituteInPlace bin/plasma-bigscreen-wayland.in \
       --replace-fail @KDE_INSTALL_FULL_LIBEXECDIR@ "${plasma-workspace}/libexec"

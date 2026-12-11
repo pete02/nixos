@@ -1,0 +1,33 @@
+
+diff --git a/inputhandler/sdlcontroller.cpp b/inputhandler/sdlcontroller.cpp
+index 7c0648a4..d31431b6 100644
+--- a/inputhandler/sdlcontroller.cpp
++++ b/inputhandler/sdlcontroller.cpp
+@@ -32,16 +32,17 @@ SdlController::SdlController()
+     connect(m_deviceWatcher, &DeviceWatcher::otherProcessesChanged, this, [this](bool othersUsing) {
+         qInfo() << "Other processes using device:" << othersUsing;
+ 
+-        // Automatically suppress input if other apps are listening
+-        // Manual suppression takes precedence
+-        if (!m_manualSuppressInput) {
+-            bool oldValue = m_suppressInput;
+-            m_suppressInput = othersUsing;
+-
+-            if (m_suppressInput != oldValue) {
+-                Q_EMIT isSuppressInputChanged(m_suppressInput, true);
+-                qInfo() << "SDL input suppression (auto):" << (othersUsing ? "enabled" : "disabled");
+-            }
++        // Automatically suppress input if other apps are listening.
++        // An app opening/closing the controller always returns us to automatic
++        // mode, so a manual state (e.g. restored by the home overlay) can't latch.
++        const bool wasManual = m_manualSuppressInput;
++        m_manualSuppressInput = false;
++        bool oldValue = m_suppressInput;
++        m_suppressInput = othersUsing;
++
++        if (m_suppressInput != oldValue || wasManual) {
++            Q_EMIT isSuppressInputChanged(m_suppressInput, true);
++            qInfo() << "SDL input suppression (auto):" << (othersUsing ? "enabled" : "disabled");
+         }
+     });
+ 
