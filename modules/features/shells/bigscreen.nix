@@ -59,7 +59,11 @@ in {
     pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
   };
 
-  flake.nixosModules.shells-bigscreen = {config,pkgs, ...}: let
+  flake.nixosModules.shells-bigscreen = {
+    config,
+    pkgs,
+    ...
+  }: let
     cfg = config.shells.plasma-bigscreen;
   in {
     options.shells.plasma-bigscreen = {

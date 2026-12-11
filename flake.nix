@@ -11,6 +11,10 @@
     sops-nix.url = "github:Mic92/sops-nix";
     shanocast.url = "github:rgerganov/shanocast";
     moonshine.url = "github:hgaiser/moonshine";
+    hyprspace-src = {
+      url = "github:KZDKM/Hyprspace";
+      flake = false;
+    };
   };
   inputs.vacuum-tube-src = {
     url = "github:shy1132/VacuumTube";

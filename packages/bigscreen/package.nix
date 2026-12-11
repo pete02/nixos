@@ -41,7 +41,6 @@ mkKdeDerivation {
     hash = "sha256-uPSARK25QiAIOWiQQJrPtirrIJbDQwzy+9MnqC3DnaU=";
   };
 
-
   postPatch = ''
     substituteInPlace bin/plasma-bigscreen-wayland.in \
       --replace-fail @KDE_INSTALL_FULL_LIBEXECDIR@ "${plasma-workspace}/libexec"

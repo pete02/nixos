@@ -108,7 +108,7 @@
         extraGroups = lib.attrNames c.hostGroupIds;
         uid = lib.mkDefault 1000;
       };
-      
+
       hardware.graphics = {
         enable = true;
         enable32Bit = hostConfig.hardware.graphics.enable32Bit;

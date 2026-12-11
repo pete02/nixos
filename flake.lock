@@ -118,6 +118,22 @@
         "type": "github"
       }
     },
+    "hyprspace-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793385646,
+        "narHash": "sha256-4b3RPW+fEP0HLFFnY3JnRgeAspgpWa1Cjzlq3UKmQLk=",
+        "owner": "KZDKM",
+        "repo": "Hyprspace",
+        "rev": "8345bf6f623d486ca3f87f416ccf1412416eef08",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KZDKM",
+        "repo": "Hyprspace",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -430,6 +446,7 @@
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
+        "hyprspace-src": "hyprspace-src",
         "import-tree": "import-tree",
         "moonshine": "moonshine",
         "nix-cachyos-kernel": "nix-cachyos-kernel",

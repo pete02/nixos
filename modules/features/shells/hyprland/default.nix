@@ -61,6 +61,51 @@ in {
   }: let
     cfg = config.shells.hyprland;
 
+    hyprspace = pkgs.gcc14Stdenv.mkDerivation {
+      pname = "hyprspace";
+      version = "unstable";
+      src = inputs.hyprspace-src;
+
+      nativeBuildInputs = pkgs.hyprland.nativeBuildInputs;
+
+      buildInputs =
+        [pkgs.hyprland]
+        ++ pkgs.hyprland.buildInputs;
+
+      dontUseCmakeConfigure = true;
+
+      installFlags = ["PREFIX=$(out)"];
+
+      postInstall = ''
+        mv $out/lib/Hyprspace.so $out/lib/libHyprspace.so
+      '';
+
+      meta = {
+        description = "Workspace overview plugin for Hyprland";
+        homepage = "https://github.com/KZDKM/Hyprspace";
+        license = lib.licenses.gpl2Only;
+        platforms = lib.platforms.linux;
+      };
+    };
+
+    overviewLua = ''
+      hl.on("hyprland.start", function()
+        hl.exec_cmd("hyprctl plugin load ${hyprspace}/lib/libHyprspace.so")
+      end)
+
+      hl.bind("SUPER + TAB", function()
+        hl.plugin.overview.toggle()
+      end, {
+        description = "Toggle workspace overview"
+      })
+
+      hl.bind("SUPER + SHIFT + TAB", function()
+        hl.plugin.overview.toggle("all")
+      end, {
+        description = "Toggle overview on all monitors"
+      })
+    '';
+
     # Registered first so the outputs exist before the desktop's own start hooks.
     headlessLua = lib.optionalString cfg.headless ''
       hl.on("hyprland.start", function()
@@ -70,7 +115,7 @@ in {
 
     hyprlandPkg = self.mkHyprlandPkg {
       inherit pkgs;
-      extraConfig = headlessLua + "\n" + cfg.extraConfig;
+      extraConfig = headlessLua + "\n" + cfg.extraConfig + "\n" + overviewLua;
     };
   in {
     options.shells.hyprland = {
