@@ -4,7 +4,7 @@
     lib,
     inputs,
     ...
-  }: let 
+  }: let
     steamHome = "${config.users.users.${config.username}.home}/.local/share/Steam";
   in {
     imports = [inputs.moonshine.nixosModules.default];
@@ -28,7 +28,7 @@
         KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput", GROUP="uinput", MODE="0660"
         KERNEL=="uhid", SUBSYSTEM=="misc", OPTIONS+="static_node=uhid", GROUP="uinput", MODE="0660"
 
-              
+            
       '';
 
       users.users.${config.username}.extraGroups = lib.mkAfter [
@@ -57,7 +57,6 @@
               stderr = "journal";
             }
           ];
-
 
           application_scanner = [
             {
