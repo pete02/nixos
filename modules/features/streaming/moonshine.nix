@@ -4,7 +4,9 @@
     lib,
     inputs,
     ...
-  }: {
+  }: let 
+    steamHome = "${config.users.users.${config.username}.home}/.local/share/Steam";
+  in {
     imports = [inputs.moonshine.nixosModules.default];
 
     options = {
@@ -53,6 +55,19 @@
               steam_integration = true;
               stdout = "journal";
               stderr = "journal";
+            }
+          ];
+
+
+          application_scanner = [
+            {
+              type = "steam";
+              library = steamHome;
+              command = [
+                "/run/current-system/sw/bin/sh"
+                "-c"
+                "exec env SDL_JOYSTICK_HIDAPI=0 /run/current-system/sw/bin/steam -steamos3 -bigpicture steam://rungameid/{game_id}"
+              ];
             }
           ];
 
