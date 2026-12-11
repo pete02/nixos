@@ -82,6 +82,8 @@ in {
         autoLogin = true;
         sessionPackage = config.programs.plasma-bigscreen.package;
         sessionName = "plasma-bigscreen-wayland";
+
+        
       };
     };
   };
