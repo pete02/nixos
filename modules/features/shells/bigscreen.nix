@@ -70,7 +70,7 @@ in {
 
     config = lib.mkIf cfg.enable {
       programs.plasma-bigscreen.enable = true;
-      
+      programs.plasma-bigscreen.package = pkgs.kdePackages.plasma-bigscreen;
       programs.kdeconnect.enable = cfg.enableKdeConnect;
       displayManager = {
         enable = true;

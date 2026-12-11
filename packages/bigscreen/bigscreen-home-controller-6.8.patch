@@ -1,0 +1,64 @@
+diff --git a/containments/homescreen/package/contents/ui/homeoverlay/MainColumn.qml b/containments/homescreen/package/contents/ui/homeoverlay/MainColumn.qml
+index ae06ab4c..bb38b618 100644
+--- a/containments/homescreen/package/contents/ui/homeoverlay/MainColumn.qml
++++ b/containments/homescreen/package/contents/ui/homeoverlay/MainColumn.qml
+@@ -37,12 +37,9 @@ ColumnLayout {
+     onVisibleChanged: {
+         if (visible) {
+             homeButton.forceActiveFocus();
+-
+-            // Don't have controller input suppressed while the home overlay is open, so user can interact
+-            ControllerHandler.ControllerHandlerStatus.beginIgnoreSuppression();
+-        } else {
+-            ControllerHandler.ControllerHandlerStatus.endIgnoreSuppression();
+         }
++        // Controller suppression is handled by the homescreen (main.qml), which also
++        // covers the home screen being shown while apps sit minimized in the background.
+     }
+ 
+     spacing: 0
+diff --git a/containments/homescreen/package/contents/ui/main.qml b/containments/homescreen/package/contents/ui/main.qml
+index 4998afb6..fac29e97 100644
+--- a/containments/homescreen/package/contents/ui/main.qml
++++ b/containments/homescreen/package/contents/ui/main.qml
+@@ -29,6 +29,32 @@ ContainmentItem {
+ 
+     property Item wallpaper
+ 
++    // Bigscreen itself is in front when one of its overlays is open, or when no app
++    // window is active (all minimized, home screen showing). Apps that are minimized
++    // but still running keep the controller open, which would otherwise make
++    // automatic suppression block the controller on the home screen.
++    readonly property bool shellInFront: homeOverlayWindow.visible
++        || searchWindow.visible
++        || !tasksModel.activeTask.valid
++
++    function updateControllerSuppression() {
++        if (shellInFront) {
++            ControllerHandler.ControllerHandlerStatus.beginIgnoreSuppression();
++        } else {
++            ControllerHandler.ControllerHandlerStatus.endIgnoreSuppression();
++        }
++    }
++
++    onShellInFrontChanged: updateControllerSuppression()
++
++    Connections {
++        target: ControllerHandler.ControllerHandlerStatus
++        // Re-apply once the input handler is (re)available on D-Bus
++        function onServiceAvailableChanged() {
++            root.updateControllerSuppression();
++        }
++    }
++
+     function configureWallpaper() {
+         Plasmoid.internalAction("configure").trigger();
+     }
+@@ -162,6 +188,7 @@ ContainmentItem {
+     }
+ 
+     Component.onCompleted: {
++        updateControllerSuppression();
+         for (var i in Plasmoid.applets) {
+             root.addApplet(Plasmoid.applets[i], -1, -1)
+         }
