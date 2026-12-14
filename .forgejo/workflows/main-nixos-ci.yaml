@@ -159,6 +159,12 @@ jobs:
           cat /etc/nix/nix.conf 2>&1 || true
           cat /etc/nix/machines 2>&1 || true
           cat /root/.ssh/config 2>&1 || true
+          echo "=== User identity ==="
+          id
+          getent passwd 0 || true
+          getent passwd root || true
+          getent passwd nixbuilder || true
+          cat /etc/passwd
 
       - name: aarch64 smoke test
         if: matrix.system == 'aarch64-linux'
