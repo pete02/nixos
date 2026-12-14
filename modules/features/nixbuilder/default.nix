@@ -144,6 +144,7 @@
 
         # Let the daemon accept store paths pushed by the client
         nix.settings.trusted-users = ["nixbuilder"];
+        services.openssh.settings.AllowUsers = ["nixbuilder"];
 
         # Public key from sops, world-readable is fine (it's a public key)
         sops.secrets."ssh/hosts/nixbuilder/public_key" = {
