@@ -149,7 +149,10 @@
       })
 
       (lib.mkIf cfg.client.enable {
-        environment.systemPackages = [pkgs.kubectl];
+        environment.systemPackages = [
+          pkgs.kubectl
+          pkgs.kubernetes-helm
+        ];
 
         sops.secrets.${cfg.client.kubeconfigSecret}.owner = config.username;
 
