@@ -44,6 +44,17 @@
     };
   };
 
+  systemd.tmpfiles.rules = [ "d /srv/longhorn-backup 0700 root root -" ];
+
+  services.nfs.server = {
+    enable = true;
+    exports = ''
+      /srv/longhorn-backup 192.168.88.241(rw,sync,no_subtree_check,no_root_squash) 192.168.88.245(rw,sync,no_subtree_check,no_root_squash)
+    '';
+  };
+
+  networking.firewall.allowedTCPPorts = [ 2049 ];
+
   nixos-management.gitops = {
     enable = true;
     keepGenerations = 2;
