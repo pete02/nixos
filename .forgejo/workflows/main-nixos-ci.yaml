@@ -28,7 +28,7 @@ jobs:
     name: Plan hosts
     runs-on: nixos-ci
     container:
-      image: lumilukko/nixos-ci:latest
+      image: lumilukko/nixos-ci:71db7513b280bb41347a6089439bbbad5a168701
       volumes:
         - nix-store-v2:/nix
     outputs:
@@ -115,7 +115,7 @@ jobs:
     runs-on: nixos-ci
     timeout-minutes: 480 
     container:
-      image: lumilukko/nixos-ci:latest
+      image: lumilukko/nixos-ci:71db7513b280bb41347a6089439bbbad5a168701
       volumes:
         - nix-store-v2:/nix
     strategy:
@@ -239,7 +239,7 @@ jobs:
     name: Build x86_64 packages
     runs-on: nixos-ci
     container:
-      image: lumilukko/nixos-ci:latest
+      image: lumilukko/nixos-ci:71db7513b280bb41347a6089439bbbad5a168701
       volumes:
         - nix-store-v2:/nix
 
@@ -352,7 +352,7 @@ jobs:
     if: always()
     runs-on: nixos-ci
     container:
-      image: lumilukko/nixos-ci:latest
+      image: lumilukko/nixos-ci:71db7513b280bb41347a6089439bbbad5a168701
       volumes:
         - nix-store-v2:/nix
     steps:
@@ -366,7 +366,7 @@ jobs:
     if: success() && github.ref == 'refs/heads/master'
     runs-on: nixos-ci
     container:
-      image: lumilukko/nixos-ci:latest
+      image: lumilukko/nixos-ci:71db7513b280bb41347a6089439bbbad5a168701
       volumes:
         - nix-store-v2:/nix
 
