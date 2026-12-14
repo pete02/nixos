@@ -40,20 +40,6 @@ jobs:
     steps:
       - name: Ensure CI tools are in the store
         run: nix build /opt/ci-tools-flake#default --out-link /opt/ci-tools
-      - name: Configure builder SSH credentials
-        run: |
-          set -eu
-          install -d -m 700 /run/secrets
-
-          printf '%s\n' "$BUILDER_SSH_KEY" \
-            > /run/secrets/nix-builder
-
-          printf '%s\n' "$BUILDER_KNOWN_HOSTS" \
-            > /run/secrets/nix-builder-known-hosts
-
-          chmod 600 \
-            /run/secrets/nix-builder \
-            /run/secrets/nix-builder-known-hosts
       - name: Checkout
         uses: actions/checkout@v4
         with:
