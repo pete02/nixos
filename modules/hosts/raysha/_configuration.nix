@@ -68,7 +68,7 @@
 
   k3s = {
     enable = true;
-    longhorn.enable=true;
+    longhorn.enable = true;
     tokenSecret = "k3s/token";
   };
 
