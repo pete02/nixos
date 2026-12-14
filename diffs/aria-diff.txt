@@ -1,5 +1,30 @@
-<<< /nix/var/nix/profiles/system-37-link
->>> /nix/var/nix/profiles/system-38-link
+<<< /nix/var/nix/profiles/system-38-link
+>>> /nix/var/nix/profiles/system-39-link
+Selection state changes:
+[C+]  #1  keyutils  1.6.3, 1.6.3-lib x2, 1.6.3-man
 Added packages:
-[A.]  #1  etc-mdadm.conf  <none>
-Closure size: 1904 -> 1905 (20 paths added, 19 paths removed, delta +1, disk usage +1.4MiB).
+[A.]  #01  X-Restart-Triggers-nfs-blkmap    <none>
+[A.]  #02  X-Restart-Triggers-nfs-idmapd    <none>
+[A.]  #03  X-Restart-Triggers-rpc-gssd      <none>
+[A.]  #04  X-Restart-Triggers-rpc-statd     <none>
+[A.]  #05  etc-iscsi-initiatorname.iscsi    <none>
+[A.]  #06  etc-request-key.conf             <none>
+[A.]  #07  idmapd.conf                      <none>
+[A.]  #08  iscsid.conf                      <none>
+[A+]  #09  nfs-utils                        3.2.1, 3.2.1-lib, 3.2.1-man
+[A.]  #10  nfs.conf                         <none>
+[A+]  #11  open-iscsi                       2.1.13
+[A.]  #12  open-isns                        0.103-lib
+[A+]  #13  rpcbind                          1.3.1
+[A.]  #14  unit-auth-rpcgss-module.service  <none>
+[A.]  #15  unit-iscsid.service              <none>
+[A.]  #16  unit-iscsid.socket               <none>
+[A.]  #17  unit-nfs-blkmap.service          <none>
+[A.]  #18  unit-nfs-client.target           <none>
+[A.]  #19  unit-nfs-idmapd.service          <none>
+[A.]  #20  unit-rpc-gssd.service            <none>
+[A.]  #21  unit-rpc-statd.service           <none>
+[A.]  #22  unit-rpcbind.service             <none>
+[A.]  #23  unit-script-iscsid-pre-start     <none>
+[A.]  #24  unit-script-rpc-statd-pre-start  <none>
+Closure size: 1905 -> 1931 (53 paths added, 27 paths removed, delta +26, disk usage +5.2MiB).
