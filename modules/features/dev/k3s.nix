@@ -1,18 +1,20 @@
-{...}:
-{
-  flake.nixosModules.dev-k3s={ config, lib, ... }:
-  let
+{...}: {
+  flake.nixosModules.dev-k3s = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: let
     cfg = config.k3s;
 
     isFirst = cfg.role == "init";
     isQuorum = cfg.role == "quorum";
-  in
-  {
+  in {
     options.k3s = {
       enable = lib.mkEnableOption "k3s cluster node";
 
       role = lib.mkOption {
-        type = lib.types.enum [ "init" "server" "quorum" ];
+        type = lib.types.enum ["init" "server" "quorum"];
         default = "init";
         description = ''
           init:   first node, creates the cluster.
@@ -37,7 +39,7 @@
 
       disable = lib.mkOption {
         type = lib.types.listOf lib.types.str;
-        default = [ "traefik" ];
+        default = ["traefik"];
         description = "Bundled components to leave out. Keep equal on all servers.";
       };
 
@@ -49,55 +51,77 @@
 
       extraFlags = lib.mkOption {
         type = lib.types.listOf lib.types.str;
-        default = [ ];
-        example = [ "--node-ip=10.0.0.10" ];
+        default = [];
+        example = ["--node-ip=10.0.0.10"];
         description = "Additional k3s server flags.";
       };
-    };
 
-    config = lib.mkIf cfg.enable {
-      assertions = [
-        {
-          assertion = !isFirst -> cfg.serverAddr != "" && cfg.tokenSecret != null;
-          message = "k3s: role '${cfg.role}' needs both k3s.serverAddr and k3s.tokenSecret";
-        }
-      ];
+      client = {
+        enable = lib.mkEnableOption "kubectl access to the k3s cluster";
 
-      sops.secrets = lib.mkIf (cfg.tokenSecret != null) {
-        ${cfg.tokenSecret} = { };
-      };
-
-      services.k3s = {
-        enable = true;
-        role = "server";
-        clusterInit = isFirst;
-        serverAddr = lib.mkIf (!isFirst) cfg.serverAddr;
-        tokenFile = lib.mkIf (cfg.tokenSecret != null)
-          config.sops.secrets.${cfg.tokenSecret}.path;
-
-        extraFlags =
-          map (name: "--disable=${name}") cfg.disable
-          ++ lib.optionals isQuorum [
-            "--disable-apiserver"
-            "--disable-controller-manager"
-            "--disable-scheduler"
-            "--node-taint=node-role.kubernetes.io/etcd=true:NoExecute"
-          ]
-          ++ cfg.extraFlags;
-      };
-
-      networking.firewall = lib.mkIf cfg.openFirewall {
-        allowedTCPPorts = [
-          6443 # Kubernetes API
-          2379 # etcd clients
-          2380 # etcd peers
-          10250 # kubelet metrics
-        ];
-        allowedUDPPorts = [
-          8472 # flannel VXLAN
-        ];
-        trustedInterfaces = [ "cni0" "flannel.1" ];
+        kubeconfigSecret = lib.mkOption {
+          type = lib.types.str;
+          default = "k3s/kubeconfig";
+          description = "Name of the sops secret holding the kubeconfig.";
+        };
       };
     };
+
+    config = lib.mkMerge [
+      (lib.mkIf cfg.enable {
+        assertions = [
+          {
+            assertion = !isFirst -> cfg.serverAddr != "" && cfg.tokenSecret != null;
+            message = "k3s: role '${cfg.role}' needs both k3s.serverAddr and k3s.tokenSecret";
+          }
+        ];
+
+        sops.secrets = lib.mkIf (cfg.tokenSecret != null) {
+          ${cfg.tokenSecret} = {};
+        };
+
+        services.k3s = {
+          enable = true;
+          role = "server";
+          clusterInit = isFirst;
+          serverAddr = lib.mkIf (!isFirst) cfg.serverAddr;
+          tokenFile =
+            lib.mkIf (cfg.tokenSecret != null)
+            config.sops.secrets.${cfg.tokenSecret}.path;
+
+          extraFlags =
+            map (name: "--disable=${name}") cfg.disable
+            ++ lib.optionals isQuorum [
+              "--disable-apiserver"
+              "--disable-controller-manager"
+              "--disable-scheduler"
+              "--node-taint=node-role.kubernetes.io/etcd=true:NoExecute"
+            ]
+            ++ cfg.extraFlags;
+        };
+
+        networking.firewall = lib.mkIf cfg.openFirewall {
+          allowedTCPPorts = [
+            6443 # Kubernetes API
+            2379 # etcd clients
+            2380 # etcd peers
+            10250 # kubelet metrics
+          ];
+          allowedUDPPorts = [
+            8472 # flannel VXLAN
+          ];
+          trustedInterfaces = ["cni0" "flannel.1"];
+        };
+      })
+
+      (lib.mkIf cfg.client.enable {
+        environment.systemPackages = [pkgs.kubectl];
+
+        sops.secrets.${cfg.client.kubeconfigSecret}.owner = config.username;
+
+        environment.sessionVariables.KUBECONFIG =
+          config.sops.secrets.${cfg.client.kubeconfigSecret}.path;
+      })
+    ];
   };
 }

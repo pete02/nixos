@@ -25,7 +25,7 @@
     bluetooth = true;
     mDNS = true;
   };
-  
+
   ssh.client.enable = true;
   nixos-management.gitops.enable = true;
 
@@ -68,9 +68,8 @@
 
   k3s = {
     enable = true;
-    tokenSecret = "k3s-token";
+    tokenSecret = "k3s/token";
   };
-
 
   /*
   desktop.desktop = "raysha";

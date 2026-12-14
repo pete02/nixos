@@ -74,7 +74,6 @@ in {
 
     config = lib.mkIf cfg.enable {
       programs.plasma-bigscreen.enable = true;
-      
 
       programs.kdeconnect.enable = cfg.enableKdeConnect;
       displayManager = {
@@ -83,8 +82,6 @@ in {
         autoLogin = true;
         sessionPackage = config.programs.plasma-bigscreen.package;
         sessionName = "plasma-bigscreen-wayland";
-
-
       };
     };
   };

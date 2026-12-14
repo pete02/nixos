@@ -28,6 +28,7 @@
   common-tools.books = true;
 
   samba.clients.server.enable = true;
+  k3s.client.enable = true;
   samba.clients.timelock.enable = true;
 
   gaming = {

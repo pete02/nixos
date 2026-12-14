@@ -36,6 +36,7 @@
   swapDevices = [];
   hardware.graphics.enable = true;
   users.users.${config.username}.extraGroups = lib.mkAfter ["uinput" "video" "render" "input"];
+  boot.kernelParams = ["cgroup_enable=memory" "cgroup_memory=1"];
 
   # SSD is on USB (sda), so these are what the initrd needs.
   # usb_storage/uas/xhci_pci are already set in your rpi module.
