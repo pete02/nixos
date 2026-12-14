@@ -167,7 +167,6 @@
         nix.settings.secret-key-files = [
           config.sops.secrets.${privSecret config.hostname}.path
         ];
-        
       })
 
       # client side: every host trusts the public key of each signing host

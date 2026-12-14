@@ -44,7 +44,7 @@
     };
   };
 
-  systemd.tmpfiles.rules = [ "d /data/srv/longhorn-backup 0700 root root -" ];
+  systemd.tmpfiles.rules = ["d /data/srv/longhorn-backup 0700 root root -"];
 
   services.nfs.server = {
     enable = true;
@@ -53,7 +53,7 @@
     '';
   };
 
-  networking.firewall.allowedTCPPorts = [ 2049 ];
+  networking.firewall.allowedTCPPorts = [2049];
 
   nixos-management.gitops = {
     enable = true;
