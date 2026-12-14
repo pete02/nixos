@@ -126,7 +126,7 @@
           })
           (builtins.attrNames (lib.filterAttrs (_: host: host.buildServer or false) self.lib.hosts));
       })
-      
+
       (lib.mkIf (cfg.buildServer or false) {
         boot.binfmt = {
           emulatedSystems = ["aarch64-linux" "i686-linux"];
