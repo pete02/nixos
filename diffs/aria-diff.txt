@@ -1,4 +1,4 @@
-<<< /nix/var/nix/profiles/system-43-link
->>> /nix/var/nix/profiles/system-44-link
+<<< /nix/var/nix/profiles/system-44-link
+>>> /nix/var/nix/profiles/system-45-link
 No version or selection state changes.
-Closure size: 1931 -> 1931 (22 paths added, 22 paths removed, delta +0, disk usage -2.0KiB).
+Closure size: 1931 -> 1931 (8 paths added, 8 paths removed, delta +0, disk usage +72B).
