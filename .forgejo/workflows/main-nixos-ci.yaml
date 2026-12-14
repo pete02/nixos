@@ -155,11 +155,10 @@ jobs:
       
       - name: Debug builders
         run: |
-          cat /etc/nix/machines
-          cat /root/.ssh/config | head -20
-          ssh -v aria true 2>&1 | grep -Ei 'user|identity|offering|denied|authenticated|host key' || true
-          ssh raysha true && echo raysha-ok || true
-          nix store ping --store ssh-ng://raysha || true
+          ls -la /etc/nix /root/.ssh /run/secrets 2>&1 || true
+          cat /etc/nix/nix.conf 2>&1 || true
+          cat /etc/nix/machines 2>&1 || true
+          cat /root/.ssh/config 2>&1 || true
 
       - name: aarch64 smoke test
         if: matrix.system == 'aarch64-linux'
