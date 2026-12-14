@@ -137,9 +137,21 @@
           key = "ssh/hosts/nixbuilder/public_key";
         };
 
-        users.users.root.openssh.authorizedKeys.keyFiles = [
-          config.sops.secrets."ssh/hosts/nixbuilder/public_key".path
+        systemd.tmpfiles.rules = [
+          "d /root/.ssh 0700 root root -"
         ];
+
+        system.activationScripts.nixbuilderAuthorizedKey = {
+          deps = ["setupSecrets"];
+          text = ''
+            install -D -m 0600 -o root -g root \
+              ${config.sops.secrets."ssh/hosts/nixbuilder/public_key".path} \
+              /root/.ssh/authorized_keys.d/nixbuilder
+            cat /root/.ssh/authorized_keys.d/nixbuilder \
+              >> /root/.ssh/authorized_keys
+            chmod 0600 /root/.ssh/authorized_keys
+          '';
+        };
       })
 
       (lib.mkIf cfg.signing.enable {
