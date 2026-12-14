@@ -1,0 +1,103 @@
+{...}:
+{
+  flake.nixosModules.dev-k3s={ config, lib, ... }:
+  let
+    cfg = config.k3s;
+
+    isFirst = cfg.role == "init";
+    isQuorum = cfg.role == "quorum";
+  in
+  {
+    options.k3s = {
+      enable = lib.mkEnableOption "k3s cluster node";
+
+      role = lib.mkOption {
+        type = lib.types.enum [ "init" "server" "quorum" ];
+        default = "init";
+        description = ''
+          init:   first node, creates the cluster.
+          server: joins the cluster, runs control plane and workloads.
+          quorum: joins the cluster as an etcd voter only.
+        '';
+      };
+
+      serverAddr = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        example = "https://10.0.0.10:6443";
+        description = "Server to join. Not used by the init node.";
+      };
+
+      tokenSecret = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        example = "k3s/token";
+        description = "Name of the sops secret holding the shared cluster token.";
+      };
+
+      disable = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ "traefik" ];
+        description = "Bundled components to leave out. Keep equal on all servers.";
+      };
+
+      openFirewall = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Open the ports the nodes need to reach each other.";
+      };
+
+      extraFlags = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ ];
+        example = [ "--node-ip=10.0.0.10" ];
+        description = "Additional k3s server flags.";
+      };
+    };
+
+    config = lib.mkIf cfg.enable {
+      assertions = [
+        {
+          assertion = !isFirst -> cfg.serverAddr != "" && cfg.tokenSecret != null;
+          message = "k3s: role '${cfg.role}' needs both k3s.serverAddr and k3s.tokenSecret";
+        }
+      ];
+
+      sops.secrets = lib.mkIf (cfg.tokenSecret != null) {
+        ${cfg.tokenSecret} = { };
+      };
+
+      services.k3s = {
+        enable = true;
+        role = "server";
+        clusterInit = isFirst;
+        serverAddr = lib.mkIf (!isFirst) cfg.serverAddr;
+        tokenFile = lib.mkIf (cfg.tokenSecret != null)
+          config.sops.secrets.${cfg.tokenSecret}.path;
+
+        extraFlags =
+          map (name: "--disable=${name}") cfg.disable
+          ++ lib.optionals isQuorum [
+            "--disable-apiserver"
+            "--disable-controller-manager"
+            "--disable-scheduler"
+            "--node-taint=node-role.kubernetes.io/etcd=true:NoExecute"
+          ]
+          ++ cfg.extraFlags;
+      };
+
+      networking.firewall = lib.mkIf cfg.openFirewall {
+        allowedTCPPorts = [
+          6443 # Kubernetes API
+          2379 # etcd clients
+          2380 # etcd peers
+          10250 # kubelet metrics
+        ];
+        allowedUDPPorts = [
+          8472 # flannel VXLAN
+        ];
+        trustedInterfaces = [ "cni0" "flannel.1" ];
+      };
+    };
+  };
+}
