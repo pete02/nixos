@@ -152,19 +152,6 @@ jobs:
 
       - name: Ensure CI tools are in the store
         run: nix build /opt/ci-tools-flake#default --out-link /opt/ci-tools
-      
-      - name: Debug builders
-        run: |
-          ls -la /etc/nix /root/.ssh /run/secrets 2>&1 || true
-          cat /etc/nix/nix.conf 2>&1 || true
-          cat /etc/nix/machines 2>&1 || true
-          cat /root/.ssh/config 2>&1 || true
-          echo "=== User identity ==="
-          id
-          getent passwd 0 || true
-          getent passwd root || true
-          getent passwd nixbuilder || true
-          cat /etc/passwd
 
       - name: aarch64 smoke test
         if: matrix.system == 'aarch64-linux'
