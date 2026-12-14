@@ -7,6 +7,9 @@
   pkgs,
   ...
 }: {
+  boot.swraid.enable = true;
+  boot.swraid.mdadmConf = "MAILADDR root";
+
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/c9bfba3a-07de-475a-9819-9089ef22f6c5";
     fsType = "ext4";

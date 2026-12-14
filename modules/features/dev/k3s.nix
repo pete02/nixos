@@ -1,20 +1,18 @@
 {...}: {
-  flake.nixosModules.dev-k3s = {
-    config,
-    lib,
-    pkgs,
-    ...
-  }: let
+  flake.nixosModules.dev-k3s = { config, lib, pkgs, ... }:
+
+  let
     cfg = config.k3s;
 
     isFirst = cfg.role == "init";
     isQuorum = cfg.role == "quorum";
-  in {
+  in
+  {
     options.k3s = {
       enable = lib.mkEnableOption "k3s cluster node";
 
       role = lib.mkOption {
-        type = lib.types.enum ["init" "server" "quorum"];
+        type = lib.types.enum [ "init" "server" "quorum" ];
         default = "init";
         description = ''
           init:   first node, creates the cluster.
@@ -39,7 +37,7 @@
 
       disable = lib.mkOption {
         type = lib.types.listOf lib.types.str;
-        default = ["traefik"];
+        default = [ "traefik" ];
         description = "Bundled components to leave out. Keep equal on all servers.";
       };
 
@@ -51,9 +49,25 @@
 
       extraFlags = lib.mkOption {
         type = lib.types.listOf lib.types.str;
-        default = [];
-        example = ["--node-ip=10.0.0.10"];
+        default = [ ];
+        example = [ "--node-ip=10.0.0.10" ];
         description = "Additional k3s server flags.";
+      };
+
+      longhorn = {
+        enable = lib.mkEnableOption "Longhorn replicated storage on this node";
+
+        version = lib.mkOption {
+          type = lib.types.str;
+          default = "1.13.0";
+          description = "Longhorn Helm chart version. Keep equal on all nodes.";
+        };
+
+        replicas = lib.mkOption {
+          type = lib.types.ints.positive;
+          default = 2;
+          description = "Number of copies of each volume.";
+        };
       };
 
       client = {
@@ -77,7 +91,7 @@
         ];
 
         sops.secrets = lib.mkIf (cfg.tokenSecret != null) {
-          ${cfg.tokenSecret} = {};
+          ${cfg.tokenSecret} = { };
         };
 
         services.k3s = {
@@ -85,8 +99,7 @@
           role = "server";
           clusterInit = isFirst;
           serverAddr = lib.mkIf (!isFirst) cfg.serverAddr;
-          tokenFile =
-            lib.mkIf (cfg.tokenSecret != null)
+          tokenFile = lib.mkIf (cfg.tokenSecret != null)
             config.sops.secrets.${cfg.tokenSecret}.path;
 
           extraFlags =
@@ -110,12 +123,30 @@
           allowedUDPPorts = [
             8472 # flannel VXLAN
           ];
-          trustedInterfaces = ["cni0" "flannel.1"];
+          trustedInterfaces = [ "cni0" "flannel.1" ];
         };
       })
 
+      (lib.mkIf (cfg.enable && cfg.longhorn.enable) {
+        services.openiscsi = {
+          enable = true;
+          name = "iqn.2016-04.com.open-iscsi:${config.networking.hostName}";
+        };
+
+        boot.supportedFilesystems = [ "nfs" ];
+        environment.systemPackages = [ pkgs.nfs-utils ];
+
+        # Longhorn looks for host tools in FHS paths.
+        systemd.tmpfiles.rules = [
+          "L+ /usr/local/bin - - - - /run/current-system/sw/bin/"
+        ];
+
+        # Otherwise local-path is a second default storage class.
+        services.k3s.extraFlags = [ "--disable=local-storage" ];
+      })
+
       (lib.mkIf cfg.client.enable {
-        environment.systemPackages = [pkgs.kubectl];
+        environment.systemPackages = [ pkgs.kubectl ];
 
         sops.secrets.${cfg.client.kubeconfigSecret}.owner = config.username;
 
