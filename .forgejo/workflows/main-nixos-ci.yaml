@@ -40,7 +40,23 @@ jobs:
     steps:
       - name: Ensure CI tools are in the store
         run: nix build /opt/ci-tools-flake#default --out-link /opt/ci-tools
+      - name: Configure builder SSH credentials
+        env:
+          BUILDER_SSH_KEY: ${{ secrets.NIX_BUILDER_SSH_KEY }}
+          BUILDER_KNOWN_HOSTS: ${{ secrets.NIX_BUILDER_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          install -d -m 700 /run/secrets
 
+          printf '%s\n' "$BUILDER_SSH_KEY" \
+            > /run/secrets/nix-builder
+
+          printf '%s\n' "$BUILDER_KNOWN_HOSTS" \
+            > /run/secrets/nix-builder-known-hosts
+
+          chmod 600 \
+            /run/secrets/nix-builder \
+            /run/secrets/nix-builder-known-hosts
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -129,12 +145,14 @@ jobs:
       NIX_CONFIG: |
         experimental-features = nix-command flakes
         build-users-group =
+        max-jobs = 0
+        builders-use-substitutes = true
         extra-platforms = aarch64-linux i686-linux
         sandbox = relaxed
         extra-substituters = ${{ vars.ATTIC_URL }} https://nixos-raspberrypi.cachix.org
         extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }} nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI=
         netrc-file = /tmp/netrc-attic
-
+        
     steps:
       - name: Configure cache credentials
         env:
@@ -240,12 +258,14 @@ jobs:
       NIX_CONFIG: |
         experimental-features = nix-command flakes
         build-users-group =
-        extra-platforms = aarch64-linux
+        max-jobs = 0
+        builders-use-substitutes = true
+        extra-platforms = aarch64-linux i686-linux
         sandbox = relaxed
-        extra-substituters = ${{ vars.ATTIC_URL }}
-        extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }}
+        extra-substituters = ${{ vars.ATTIC_URL }} https://nixos-raspberrypi.cachix.org
+        extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }} nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI=
         netrc-file = /tmp/netrc-attic
-
+  
     steps:
       - name: Configure cache credentials
         env:
@@ -304,7 +324,6 @@ jobs:
             --accept-flake-config \
             --print-out-paths \
             --keep-going \
-            --max-jobs auto \
             "$@" \
             > /tmp/out-paths
 

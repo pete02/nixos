@@ -126,13 +126,20 @@
           })
           (builtins.attrNames (lib.filterAttrs (_: host: host.buildServer or false) self.lib.hosts));
       })
-
       (lib.mkIf (cfg.buildServer or false) {
         boot.binfmt = {
           emulatedSystems = ["aarch64-linux" "i686-linux"];
           preferStaticEmulators = true;
           registrations.aarch64-linux.wrapInterpreterInShell = lib.mkForce false;
         };
+
+        sops.secrets."ssh/hosts/nixbuilder/public_key" = {
+          key = "ssh/hosts/nixbuilder/public_key";
+        };
+
+        users.users.root.openssh.authorizedKeys.keyFiles = [
+          config.sops.secrets."ssh/hosts/nixbuilder/public_key".path
+        ];
       })
 
       (lib.mkIf cfg.signing.enable {
@@ -148,6 +155,7 @@
         nix.settings.secret-key-files = [
           config.sops.secrets.${privSecret config.hostname}.path
         ];
+        
       })
 
       # client side: every host trusts the public key of each signing host
