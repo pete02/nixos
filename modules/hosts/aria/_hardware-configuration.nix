@@ -21,6 +21,12 @@
     ];
   };
 
+  fileSystems."/var/lib/longhorn" = {
+    device = "/dev/disk/by-label/longhorn";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
   swapDevices = [];
   hardware-gpus.nvidia-legacy = true;
 

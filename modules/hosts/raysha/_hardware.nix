@@ -13,6 +13,12 @@
     options = ["fmask=0022" "dmask=0022"];
   };
 
+  fileSystems."/var/lib/longhorn" = {
+    device = "/dev/disk/by-label/longhorn";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
   swapDevices = [];
   boot.blacklistedKernelModules = ["r8169" "hid_logitech_hidpp"];
 
