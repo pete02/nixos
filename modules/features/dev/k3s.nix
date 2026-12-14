@@ -39,7 +39,7 @@
 
       disable = lib.mkOption {
         type = lib.types.listOf lib.types.str;
-        default = ["traefik"];
+        default = ["traefik" "servicelb"];
         description = "Bundled components to leave out. Keep equal on all servers.";
       };
 
