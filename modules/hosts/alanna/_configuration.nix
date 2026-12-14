@@ -25,6 +25,13 @@
     schedule = "Sun 12:00";
   };
 
+  k3s = {
+    enable = true;
+    role = "quorum";
+    serverAddr = "https://192.168.88.245:6443";
+    tokenSecret = "k3s-token";
+  };
+
   nixos-management.gitops.enable = true;
   ssh.client.enable = true;
   environment.systemPackages = with pkgs; [

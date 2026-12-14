@@ -4,6 +4,7 @@
       dev-tools
       dev-virtualization
       dev-android
+      dev-k3s
     ];
   };
 }

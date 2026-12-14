@@ -115,4 +115,11 @@
     };
   };
   samba.clients.rpi.enable = true;
+
+  k3s = {
+    enable = true;
+    role = "server";
+    serverAddr = "https://192.168.88.245:6443";
+    tokenSecret = "k3s-token";
+  };
 }

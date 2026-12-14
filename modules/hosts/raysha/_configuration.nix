@@ -25,6 +25,7 @@
     bluetooth = true;
     mDNS = true;
   };
+  
   ssh.client.enable = true;
   nixos-management.gitops.enable = true;
 
@@ -64,6 +65,12 @@
   environment.systemPackages = with pkgs; [
     kitty.terminfo
   ];
+
+  k3s = {
+    enable = true;
+    tokenSecret = "k3s-token";
+  };
+
 
   /*
   desktop.desktop = "raysha";
