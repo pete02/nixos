@@ -1,5 +1,5 @@
-<<< /nix/var/nix/profiles/system-76-link
->>> /nix/var/nix/profiles/system-77-link
+<<< /nix/var/nix/profiles/system-77-link
+>>> /nix/var/nix/profiles/system-78-link
 Added packages:
-[A+]  #1  kubernetes-helm  4.3.3
-Closure size: 2208 -> 2209 (14 paths added, 13 paths removed, delta +1, disk usage +82.0MiB).
+[A+]  #1  k9s  0.60.0
+Closure size: 2209 -> 2210 (17 paths added, 16 paths removed, delta +1, disk usage +176.6MiB).

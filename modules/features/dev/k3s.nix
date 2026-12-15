@@ -151,6 +151,7 @@
       (lib.mkIf cfg.client.enable {
         environment.systemPackages = [
           pkgs.kubectl
+          pkgs.k9s
           pkgs.kubernetes-helm
         ];
 

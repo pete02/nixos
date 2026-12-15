@@ -5,7 +5,7 @@
     config,
     ...
   }: let
-    repository = "ssh://git@git.lumilukko.com:2222/pete/nixos.git";
+    repository = "ssh://git@git.lumilukko.com:443/pete/nixos.git";
     notifyUpdateFailure = pkgs.writeShellApplication {
       name = "nixos-auto-update-notify-failure";
       runtimeInputs = with pkgs; [
