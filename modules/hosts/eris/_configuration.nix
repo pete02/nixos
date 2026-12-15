@@ -25,15 +25,11 @@
     schedule = "Sun 12:00";
   };
 
-  networking.hosts."192.168.88.241" = [
+  networking.hosts."192.168.88.6" = [
     "git.lumilukko.com"
     "ntfy.lumilukko.com"
-    "aria.local"
   ];
 
-  networking.hosts."192.168.88.239" = [
-    "raysha.local"
-  ];
 
   samba.servers.rpi = {
     enable = true;
