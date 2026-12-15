@@ -38,19 +38,18 @@ jobs:
         experimental-features = nix-command flakes
         build-users-group =
     steps:
-      - name: Ensure CI tools are in the store
-        run: nix build /opt/ci-tools-flake#default --out-link /opt/ci-tools
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - name: Debug store
         run: |
           ls -l /opt/ci-tools || true
           readlink -f /opt/ci-tools/etc/ssl/certs/ca-bundle.crt || true
           ls -d /nix/store/*-ci-tools 2>&1 || true
           echo "SSL_CERT_FILE=$SSL_CERT_FILE"
-
+      - name: Ensure CI tools are in the store
+        run: nix build /opt/ci-tools-flake#default --out-link /opt/ci-tools
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Compute host matrix
         id: plan
         run: |
