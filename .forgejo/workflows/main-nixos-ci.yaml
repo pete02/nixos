@@ -44,6 +44,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Debug store
+        run: |
+          ls -l /opt/ci-tools || true
+          readlink -f /opt/ci-tools/etc/ssl/certs/ca-bundle.crt || true
+          ls -d /nix/store/*-ci-tools 2>&1 || true
+          echo "SSL_CERT_FILE=$SSL_CERT_FILE"
 
       - name: Compute host matrix
         id: plan
