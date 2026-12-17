@@ -72,7 +72,6 @@ in {
     shells.plasma-bigscreen.enableKdeConnect = true;
 
     environment.systemPackages = [
-      tv-ui-app
       inputs.nixos-raspberrypi.legacyPackages.${system}.moonlight-qt
       vacuum-tube
       pkgs.chromium
