@@ -33,23 +33,24 @@
     };
 
     config = lib.mkIf (cfg != {}) {
-      sops.secrets = lib.foldl' (acc: site:
-        acc
-        // {
-          ${secretName site "private_key"} = {
-            key = "services/wireguard/${site}/private_key";
-            owner = "systemd-network";
-            group = "systemd-network";
-            mode = "0400";
-          };
-          ${secretName site "public_key"} = {
-            key = "services/wireguard/${site}/public_key";
-            owner = "systemd-network";
-            group = "systemd-network";
-            mode = "0440";
-          };
-        }) {}
-      sites;
+      sops.secrets =
+        lib.foldl' (acc: site:
+          acc
+          // {
+            ${secretName site "private_key"} = {
+              key = "services/wireguard/${site}/private_key";
+              owner = "systemd-network";
+              group = "systemd-network";
+              mode = "0400";
+            };
+            ${secretName site "public_key"} = {
+              key = "services/wireguard/${site}/public_key";
+              owner = "systemd-network";
+              group = "systemd-network";
+              mode = "0440";
+            };
+          }) {}
+        sites;
 
       networking.firewall.allowedUDPPorts = [51820];
       networking.networkmanager.unmanaged = ["wg0"];

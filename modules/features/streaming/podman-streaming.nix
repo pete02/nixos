@@ -502,12 +502,12 @@
       # The host decrypts exactly the secrets each guest declares (root-only
       # on the host); copySecrets hands them to the container.
       sops.secrets = lib.mkMerge (lib.mapAttrsToList (n: _:
-        lib.mapAttrs' (sn: s:
-          lib.nameValuePair (hostSecretName n sn) {
-            inherit (s) sopsFile key format;
-          })
-        guests.${n}.config.sops.secrets)
-      cfg.containers);
+          lib.mapAttrs' (sn: s:
+            lib.nameValuePair (hostSecretName n sn) {
+              inherit (s) sopsFile key format;
+            })
+          guests.${n}.config.sops.secrets)
+        cfg.containers);
 
       hardware.uinput.enable = true;
       boot.kernelModules = ["nvidia_uvm"];
@@ -519,13 +519,13 @@
         lib.mapAttrs' (n: c: lib.nameValuePair (cname n) (mkContainer n c)) cfg.containers;
 
       systemd.tmpfiles.rules = lib.flatten (lib.mapAttrsToList (n: c:
-        [
-          "d ${stateRoot}/${n} 0755 root root -"
-          "d ${stateRoot}/${n}/var-lib 0755 root root -"
-          "d ${storeDir n} 0755 root root -"
-        ]
-        ++ lib.optional c.persistentHome "d ${c.homePath} 0755 root root -")
-      cfg.containers);
+          [
+            "d ${stateRoot}/${n} 0755 root root -"
+            "d ${stateRoot}/${n}/var-lib 0755 root root -"
+            "d ${storeDir n} 0755 root root -"
+          ]
+          ++ lib.optional c.persistentHome "d ${c.homePath} 0755 root root -")
+        cfg.containers);
 
       systemd.services =
         {

@@ -9,7 +9,6 @@
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
   boot.loader.raspberry-pi.bootloader = "kernel";
   boot.loader.raspberry-pi.configurationLimit = 1;
-  
 
   boot.initrd.systemd.tpm2.enable = false;
   boot.initrd.services.lvm.enable = false;

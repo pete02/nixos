@@ -30,7 +30,6 @@
     "ntfy.lumilukko.com"
   ];
 
-
   samba.servers.rpi = {
     enable = true;
     credentialsSecret = "samba/rpi";

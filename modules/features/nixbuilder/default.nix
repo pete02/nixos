@@ -153,10 +153,10 @@
           mode = "0444";
         };
 
-        sops.secrets."forgejo-fetch-token" = { };  # file contains: FORGEJO_TOKEN=xxxxxxxx
+        sops.secrets."forgejo-fetch-token" = {}; # file contains: FORGEJO_TOKEN=xxxxxxxx
 
         systemd.services.nix-daemon.serviceConfig.EnvironmentFile =
-          config.sops.secrets."forgejo-fetch-token".path; 
+          config.sops.secrets."forgejo-fetch-token".path;
 
         services.openssh.enable = true;
 

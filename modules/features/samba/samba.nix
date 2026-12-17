@@ -316,18 +316,20 @@
             // shares;
         };
 
-        users.users = lib.mapAttrs' (_: server:
-          lib.nameValuePair server.user {
-            isSystemUser = true;
-            group = server.user;
-            description = "Samba login user";
-            shell = "${pkgs.shadow}/bin/nologin";
-          })
-        (lib.filterAttrs (_: s: s.credentialsSecret != null) enabledServers);
+        users.users =
+          lib.mapAttrs' (_: server:
+            lib.nameValuePair server.user {
+              isSystemUser = true;
+              group = server.user;
+              description = "Samba login user";
+              shell = "${pkgs.shadow}/bin/nologin";
+            })
+          (lib.filterAttrs (_: s: s.credentialsSecret != null) enabledServers);
 
-        users.groups = lib.mapAttrs' (_: server:
-          lib.nameValuePair server.user {})
-        (lib.filterAttrs (_: s: s.credentialsSecret != null) enabledServers);
+        users.groups =
+          lib.mapAttrs' (_: server:
+            lib.nameValuePair server.user {})
+          (lib.filterAttrs (_: s: s.credentialsSecret != null) enabledServers);
 
         systemd.services =
           credentialServices

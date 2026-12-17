@@ -19,13 +19,14 @@
     };
   };
 
-  hosts = lib.mapAttrs (_: host:
-    host
-    // {
-      sshServer = host.sshServer or false || host.buildServer or false;
-      rpi = host.rpi or false;
-    })
-  rawHosts;
+  hosts =
+    lib.mapAttrs (_: host:
+      host
+      // {
+        sshServer = host.sshServer or false || host.buildServer or false;
+        rpi = host.rpi or false;
+      })
+    rawHosts;
 
   # Unchanged: every host, Pi included, gets all of these.
   featureModules = with self.nixosModules; [
@@ -57,7 +58,7 @@
     rpi ? false,
     nixosSystem ? inputs.nixpkgs.lib.nixosSystem,
   }:
-  # The table and the constructor must agree, in both directions.
+    # The table and the constructor must agree, in both directions.
     assert lib.assertMsg ((hosts.${hostname}.rpi or false) == rpi)
     "${hostname}: `rpi` in rawHosts must match whether it is built with mkRpiHost";
       nixosSystem {
@@ -80,7 +81,10 @@
           ];
       };
 
-  mkRpiHost = {system ? "aarch64-linux", ...} @ args:
+  mkRpiHost = {
+    system ? "aarch64-linux",
+    ...
+  } @ args:
     assert lib.assertMsg (system == "aarch64-linux")
     "mkRpiHost: Pi hosts must be aarch64-linux, got ${system}";
       mkHost (args
