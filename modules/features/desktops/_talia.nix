@@ -93,7 +93,7 @@ in {
     #fingerprint stuff
     services.fprintd.enable = true;
     security.polkit.enable = true;
-
+    programs.nm-applet.enable = true;
     security.pam.services.login.fprintAuth = true;
 
     environment.systemPackages = with pkgs; [
