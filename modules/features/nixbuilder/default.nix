@@ -15,10 +15,6 @@
           lib.removePrefix "https://" (lib.removePrefix "http://" url)
         ))
       ));
-
-    signingHosts = builtins.attrNames (
-      lib.filterAttrs (_: h: h.signing or h.buildServer or false) self.lib.hosts
-    );
     signingKeys = self.lib.fleet.signingKeys;
     privSecret = h: "nix/signing/${h}";
     signsHere = lib.hasAttr (config.hostname or "") signingKeys;

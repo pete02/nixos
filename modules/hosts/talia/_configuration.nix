@@ -14,6 +14,11 @@
     bluetooth = true;
     wifi.enable = true;
     mDNS = true;
+    wireguard.pihlajatie = {
+      endpoint = "lumilukko.com:13231";
+      allowed_ips = ["10.0.0.0/24" "192.168.88.0/24"];
+      autoconnect = false;
+    };
   };
   ssh.client.enable = true;
 

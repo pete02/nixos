@@ -9,6 +9,7 @@
     sites = builtins.attrNames cfg;
     firstSite = builtins.head sites;
     secretName = site: kind: "wireguard/${site}/${kind}";
+    autoconnect = lib.any (site: site.autoconnect) (lib.attrValues cfg);
   in {
     options.connectivity.wireguard = lib.mkOption {
       description = "WireGuard site configurations.";
@@ -17,6 +18,7 @@
         options = {
           endpoint = lib.mkOption {
             type = lib.types.str;
+            default = "lumilukko.com";
             description = "WireGuard peer endpoint.";
           };
           allowed_ips = lib.mkOption {
@@ -27,6 +29,10 @@
             type = lib.types.str;
             default = self.lib.fleet.wireguard.hosts.${config.hostname} or (throw "connectivity.wireguard: no address for ${config.hostname} in fleet.wireguard.hosts; set `address` explicitly");
             description = "Local WireGuard interface address.";
+          };
+          autoconnect = lib.mkOption {
+            type = lib.types.bool;
+            default = true;
           };
         };
       });
@@ -63,6 +69,10 @@
         networks."50-wg0" = {
           matchConfig.Name = "wg0";
           address = lib.mapAttrsToList (_: site: site.address) cfg;
+          linkConfig = lib.mkIf (!autoconnect) {
+            ActivationPolicy = "manual";
+            RequiredForOnline = "no";
+          };
         };
 
         netdevs."50-wg0" = {
