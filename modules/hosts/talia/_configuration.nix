@@ -14,8 +14,9 @@
     bluetooth = true;
     wifi.enable = true;
     mDNS = true;
-    wireguard.pihlajatie = {
+    wireguard.lappari = {
       endpoint = "lumilukko.com:13231";
+      address = "10.0.0.6";
       allowed_ips = ["10.0.0.0/24" "192.168.88.0/24"];
       autoconnect = false;
     };
