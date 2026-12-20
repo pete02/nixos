@@ -1,5 +1,5 @@
 prefer-no-csd
-spawn-at-startup "noctalia-shell"
+spawn-at-startup "noctalia"
 
 cursor {
     xcursor-size 14
