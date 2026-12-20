@@ -137,8 +137,13 @@ window-rule {
 }
 
 window-rule {
-    mathc-app-id=r#"brave$"#
-    open-fullscreen true
+    match title="Brave"
+    open-maximized true
+}
+
+window-rule {
+    match title="vs code"
+    open-maximized true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
