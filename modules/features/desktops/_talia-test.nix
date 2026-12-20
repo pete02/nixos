@@ -43,7 +43,6 @@ in {
     security.polkit.enable = true;
 
     security.pam.services.login.fprintAuth = true;
-    programs.nm-applet.enable = true;
 
     environment.systemPackages = with pkgs; [
       via

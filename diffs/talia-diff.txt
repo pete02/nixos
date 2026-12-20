@@ -1,4 +1,14 @@
-<<< /nix/var/nix/profiles/system-104-link
->>> /nix/var/nix/profiles/system-105-link
-No version or selection state changes.
-Closure size: 2245 -> 2245 (5 paths added, 5 paths removed, delta +0, disk usage +280B).
+<<< /nix/var/nix/profiles/system-105-link
+>>> /nix/var/nix/profiles/system-106-link
+Removed packages:
+[R.]  #01  ayatana-ido              0.10.4
+[R-]  #02  blueman                  2.4.6
+[R.]  #03  libayatana-appindicator  0.5.92
+[R.]  #04  libayatana-indicator     0.9.4
+[R.]  #05  libnma                   1.10.6
+[R.]  #06  libusb-compat            0.1.8
+[R-]  #07  network-manager-applet   1.36.0, 1.36.0-man
+[R-]  #08  obex-data-server         0.4.6
+[R.]  #09  openobex                 1.7.2
+[R.]  #10  unit-nm-applet.service   <none>
+Closure size: 2245 -> 2234 (16 paths added, 27 paths removed, delta -11, disk usage -13.9MiB).
