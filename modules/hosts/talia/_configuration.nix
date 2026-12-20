@@ -43,7 +43,7 @@
     compatibility = true;
   };
 
-  desktop.desktop = "talia-test";
+  desktop.desktop = "talia";
   desktop.monitors = [
     {
       output = "desc:Samsung Display Corp. 0x4156";
