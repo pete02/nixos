@@ -30,6 +30,15 @@
       };
 
       environment.etc."niri/config.kdl".source = ./config.kdl;
+
+      systemd.tmpfiles.rules = let
+        user = config.username;
+        home = config.users.users.${user}.home;
+      in [
+        "d ${home}/.config/noctalia 0755 ${user} users -"
+        "L+ ${home}/.config/noctalia/config.toml - - - - ${./noctalia.toml}"
+      ];
+
     };
   };
 }
