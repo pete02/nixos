@@ -19,6 +19,7 @@
         niri
         xwayland-satellite
         rofi
+        inputs.noctalia.packages.${system}.default
       ];
 
       displayManager = {
