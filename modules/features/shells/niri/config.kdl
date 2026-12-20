@@ -1,6 +1,6 @@
 prefer-no-csd
 cursor {
-    xcursor-size 18
+    xcursor-size 14
 }
 
 
@@ -146,7 +146,7 @@ window-rule {
 }
 
 window-rule {
-    match title="vs code"
+    match app-id=r#"(?i)^(code|vscodium|codium)$"#
     open-maximized true
 }
 

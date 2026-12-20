@@ -9,6 +9,7 @@
   in {
     options.shells.niri = {
       enable = lib.mkEnableOption "Niri desktop";
+      autoLogin = lib.mkEnableOption "automatic login into Niri";
     };
 
     config = lib.mkIf cfg.enable {
@@ -18,6 +19,13 @@
         xwayland-satellite
         rofi
       ];
+
+      displayManager = {
+        enable = true;
+        backend = "greetd";
+        autoLogin = cfg.autoLogin;
+        sessionCommand = "${config.programs.niri.package}/bin/niri-session";
+      };
 
       environment.etc."niri/config.kdl".source = ./config.kdl;
     };
