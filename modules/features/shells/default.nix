@@ -8,6 +8,7 @@
       shells-services
       shells-displaymanager
       shells-cage
+      shells-niri
     ];
   };
 }
