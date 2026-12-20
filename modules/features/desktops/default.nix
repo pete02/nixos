@@ -2,7 +2,7 @@
   flake.nixosModules.desktops = {lib, ...}: {
     options.desktop = {
       desktop = lib.mkOption {
-        type = lib.types.enum ["none" "raysha" "talia" "alanna" "alanna-test" "tress"];
+        type = lib.types.enum ["none" "raysha" "talia" "alanna" "alanna-test" "tress" "talia-test"];
         default = "none";
         description = "Select the desktop.";
       };
