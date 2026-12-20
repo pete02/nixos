@@ -38,7 +38,6 @@
         "d ${home}/.config/noctalia 0755 ${user} users -"
         "L+ ${home}/.config/noctalia/config.toml - - - - ${./noctalia.toml}"
       ];
-
     };
   };
 }
