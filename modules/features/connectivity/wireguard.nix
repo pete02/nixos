@@ -127,11 +127,10 @@
 
       # Desktops: NetworkManager profile with secrets substituted at activation.
       (lib.mkIf useNM {
-        sops.templates."wireguard-nm.env".content =
-          lib.concatStringsSep "\n" (
-            ["${envVar firstSite "private_key"}=${config.sops.placeholder.${secretName firstSite "private_key"}}"]
-            ++ map (site: "${envVar site "public_key"}=${config.sops.placeholder.${secretName site "public_key"}}") sites
-          );
+        sops.templates."wireguard-nm.env".content = lib.concatStringsSep "\n" (
+          ["${envVar firstSite "private_key"}=${config.sops.placeholder.${secretName firstSite "private_key"}}"]
+          ++ map (site: "${envVar site "public_key"}=${config.sops.placeholder.${secretName site "public_key"}}") sites
+        );
 
         networking.networkmanager.ensureProfiles = {
           environmentFiles = [config.sops.templates."wireguard-nm.env".path];
@@ -160,12 +159,12 @@
               ipv6.method = "ignore";
             }
             // lib.listToAttrs (lib.mapAttrsToList (site: settings:
-              lib.nameValuePair ("wireguard-peer." + ref site "public_key") {
-                endpoint = withPort settings.endpoint;
-                allowed-ips = lib.concatStringsSep ";" settings.allowed_ips + ";";
-                persistent-keepalive = "25";
-              })
-            cfg);
+                lib.nameValuePair ("wireguard-peer." + ref site "public_key") {
+                  endpoint = withPort settings.endpoint;
+                  allowed-ips = lib.concatStringsSep ";" settings.allowed_ips + ";";
+                  persistent-keepalive = "25";
+                })
+              cfg);
         };
       })
     ]);

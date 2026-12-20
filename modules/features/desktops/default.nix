@@ -46,6 +46,7 @@
         ./_alanna.nix
         ./_tress.nix
         ./_alanna-test.nix
+        ./_talia-test.nix
       ]
       ++ (with self.nixosModules; [
         desktops-hdmi-cec
