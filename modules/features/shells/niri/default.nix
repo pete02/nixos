@@ -3,6 +3,7 @@
     lib,
     config,
     pkgs,
+    inputs,
     ...
   }: let
     cfg = config.shells.niri;

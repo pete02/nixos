@@ -421,6 +421,26 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797738571,
+        "narHash": "sha256-3rsxf9RMT83xoTpGUaNhBeRTQ+pQWPjit889UEHBVxU=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-shell",
+        "rev": "1e839fb8884973ca91afc80d9cb0f27478c8b87a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia-shell",
+        "type": "github"
+      }
+    },
     "openscreen": {
       "flake": false,
       "locked": {
@@ -440,6 +460,26 @@
         "url": "https://chromium.googlesource.com/openscreen.git"
       }
     },
+    "quickshell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792651682,
+        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
+        "owner": "outfoxxed",
+        "repo": "quickshell",
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "type": "github"
+      },
+      "original": {
+        "owner": "outfoxxed",
+        "repo": "quickshell",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -450,6 +490,8 @@
         "nixos-raspberrypi": "nixos-raspberrypi",
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-stable": "nixpkgs-stable",
+        "noctalia": "noctalia",
+        "quickshell": "quickshell",
         "shanocast": "shanocast",
         "sops-nix": "sops-nix",
         "vacuum-tube-src": "vacuum-tube-src",

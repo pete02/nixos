@@ -1,4 +1,11 @@
-<<< /nix/var/nix/profiles/system-99-link
->>> /nix/var/nix/profiles/system-100-link
-No version or selection state changes.
-Closure size: 2232 -> 2232 (5 paths added, 5 paths removed, delta +0, disk usage +64B).
+<<< /nix/var/nix/profiles/system-100-link
+>>> /nix/var/nix/profiles/system-101-link
+Added packages:
+[A.]  #1  desktops                           <none>
+[A.]  #2  greetd                             0.10.3
+[A.]  #3  greetd.toml                        <none>
+[A.]  #4  steam.desktop                      <none>
+[A.]  #5  tuigreet                           0.11.2
+[A.]  #6  unit-autovt-tty1.service-disabled  <none>
+[A.]  #7  unit-greetd.service                <none>
+Closure size: 2232 -> 2239 (31 paths added, 24 paths removed, delta +7, disk usage +6.2MiB).
