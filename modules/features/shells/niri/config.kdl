@@ -1,4 +1,8 @@
 prefer-no-csd
+cursor {
+    xcursor-size 18
+}
+
 
 input {
     keyboard {
