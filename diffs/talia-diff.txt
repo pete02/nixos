@@ -1,10 +1,4 @@
-<<< /nix/var/nix/profiles/system-103-link
->>> /nix/var/nix/profiles/system-104-link
-Added packages:
-[A.]  #1  gnuplot                            6.0.6
-[A.]  #2  libcerf                            3.9
-[A.]  #3  libqalculate                       5.13.2
-[A+]  #4  noctalia                           5.8.0
-[A.]  #5  set-gdfontpath-from-fontconfig.sh  <none>
-[A.]  #6  tomlplusplus                       3.5.1
-Closure size: 2239 -> 2245 (19 paths added, 13 paths removed, delta +6, disk usage +70.7MiB).
+<<< /nix/var/nix/profiles/system-104-link
+>>> /nix/var/nix/profiles/system-105-link
+No version or selection state changes.
+Closure size: 2245 -> 2245 (5 paths added, 5 paths removed, delta +0, disk usage +280B).
