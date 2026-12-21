@@ -325,6 +325,7 @@ jobs:
           [ -s /tmp/out-paths ] || exit 0
 
           attic login ci https://attic.lumilukko.com "$ATTIC_TOKEN"
+          attic cache info ci:main
           xargs -r attic push ci:main < /tmp/out-paths
       - name: Notify on failure
         if: failure()
