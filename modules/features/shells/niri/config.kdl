@@ -5,6 +5,9 @@ cursor {
     xcursor-size 14
 }
 
+hotkey-overlay {
+    skip-at-startup
+}
 
 input {
     keyboard {
