@@ -10,6 +10,7 @@
     firstSite = builtins.head sites;
     secretName = site: kind: "wireguard/${site}/${kind}";
     autoconnect = lib.any (site: site.autoconnect) (lib.attrValues cfg);
+    dnsServers = lib.unique (lib.concatMap (site: site.dns) (lib.attrValues cfg));
 
     # Desktop hosts run NetworkManager; everything else uses systemd-networkd.
     useNM = config.networking.networkmanager.enable;
@@ -40,6 +41,11 @@
             type = lib.types.str;
             default = self.lib.fleet.wireguard.hosts.${config.hostname} or (throw "connectivity.wireguard: no address for ${config.hostname} in fleet.wireguard.hosts; set `address` explicitly");
             description = "Local WireGuard interface address.";
+          };
+          dns = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = ["192.168.88.1"];
+            description = "DNS servers to use through the tunnel.";
           };
           autoconnect = lib.mkOption {
             type = lib.types.bool;
@@ -94,6 +100,9 @@
           networks."50-wg0" = {
             matchConfig.Name = "wg0";
             address = lib.mapAttrsToList (_: site: site.address) cfg;
+            dns = dnsServers;
+            # Route all DNS lookups through this link.
+            domains = lib.optional (dnsServers != []) "~.home";
             linkConfig = lib.mkIf (!autoconnect) {
               ActivationPolicy = "manual";
               RequiredForOnline = "no";
@@ -152,6 +161,10 @@
 
               ipv4 =
                 {method = "manual";}
+                // lib.optionalAttrs (dnsServers != []) {
+                  dns = lib.concatStringsSep ";" dnsServers + ";";
+                  dns-search = "~.home;";
+                }
                 // lib.listToAttrs (lib.imap1
                   (i: site: lib.nameValuePair "address${toString i}" site.address)
                   (lib.attrValues cfg));

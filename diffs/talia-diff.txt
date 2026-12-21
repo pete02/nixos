@@ -1,5 +1,4 @@
-<<< /nix/var/nix/profiles/system-106-link
->>> /nix/var/nix/profiles/system-107-link
-Added packages:
-[A.]  #1  noctalia.toml  <none>
-Closure size: 2234 -> 2235 (12 paths added, 11 paths removed, delta +1, disk usage +3.3KiB).
+<<< /nix/var/nix/profiles/system-107-link
+>>> /nix/var/nix/profiles/system-108-link
+No version or selection state changes.
+Closure size: 2235 -> 2235 (14 paths added, 14 paths removed, delta +0, disk usage +408B).
