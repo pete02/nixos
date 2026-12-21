@@ -1,4 +1,4 @@
-<<< /nix/var/nix/profiles/system-107-link
->>> /nix/var/nix/profiles/system-108-link
+<<< /nix/var/nix/profiles/system-108-link
+>>> /nix/var/nix/profiles/system-109-link
 No version or selection state changes.
-Closure size: 2235 -> 2235 (14 paths added, 14 paths removed, delta +0, disk usage +408B).
+Closure size: 2235 -> 2235 (19 paths added, 19 paths removed, delta +0, disk usage -16B).
