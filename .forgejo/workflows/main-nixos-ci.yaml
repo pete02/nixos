@@ -128,7 +128,7 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
 
     env:
-      CACHE_STORE: "http://192.168.88.241:8889/main"
+      CACHE_STORE: "https://attic.lumilukko.com/main"
       HOST: ${{ matrix.host }}
       NIX_CONFIG: |
         experimental-features = nix-command flakes
@@ -148,7 +148,7 @@ jobs:
         run: |
           set -eu
           umask 077
-          printf 'machine 192.168.88.241 login attic-token password %s\n' \
+          printf 'machine attic.lumilukko.com login attic-token password %s\n' \
             "$ATTIC_TOKEN" > /tmp/netrc-attic
 
           curl --fail --silent --show-error \
@@ -192,13 +192,13 @@ jobs:
           echo "Built ${HOST}: $(cat /tmp/host-path)"
 
       - name: Push to Attic
-        timeout-minutes: 15
+        timeout-minutes: 60
         env:
           ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
         run: |
           set -eu
-          attic login ci-ip http://192.168.88.241:8889 "$ATTIC_TOKEN"
-          attic push ci-ip:main "$(cat /tmp/host-path)"
+          attic login ci https://attic.lumilukko.com "$ATTIC_TOKEN"
+          attic push ci:main "$(cat /tmp/host-path)"
 
       - name: Verify the closure is in the cache
         run: |
@@ -242,7 +242,7 @@ jobs:
         - nix-store-v2:/nix
 
     env:
-      CACHE_STORE: "http://192.168.88.241:8889/main"
+      CACHE_STORE: "https://attic.lumilukko.com/main"
       NIX_CONFIG: |
         experimental-features = nix-command flakes
         build-users-group =
@@ -261,7 +261,7 @@ jobs:
         run: |
           set -eu
           umask 077
-          printf 'machine 192.168.88.241 login attic-token password %s\n' \
+          printf 'machine attic.lumilukko.com login attic-token password %s\n' \
             "$ATTIC_TOKEN" > /tmp/netrc-attic
 
           curl --fail --silent --show-error \
@@ -317,15 +317,15 @@ jobs:
 
       - name: Push to Attic
         if: always()
-        timeout-minutes: 15
+        timeout-minutes: 60
         env:
           ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
         run: |
           set -eu
           [ -s /tmp/out-paths ] || exit 0
 
-          attic login ci-ip http://192.168.88.241:8889 "$ATTIC_TOKEN"
-          xargs -r attic push ci-ip:main < /tmp/out-paths
+          attic login ci https://attic.lumilukko.com "$ATTIC_TOKEN"
+          xargs -r attic push ci:main < /tmp/out-paths
       - name: Notify on failure
         if: failure()
         env:

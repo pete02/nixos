@@ -26,11 +26,11 @@ in {
       addr = "192.168.88.241"; # keep the IP; see caveats
       port = 8889;
       name = "main";
-      publicKey = "main:xaj+oEbIEJFLDYDuTED1tu2NmHrZeR8aVVVM11QYT1k=";
+      publicKey = "main:dJXKtzP6qCytx6t7E2mzXXHsAq5h+QUr31GK4+laUsQ=";
       envSecret = "services/attic/env";
       pullTokenSecret = "services/attic/pull_token";
-      apiEndpoint = "http://${cache.addr}:${toString cache.port}/";
-      url = "http://${cache.addr}:${toString cache.port}/${cache.name}";
+      apiEndpoint = "https://attic.lumilukko.com/";
+      url = "https://attic.lumilukko.com/main";
     };
 
     # host + share + mount + secret, defined once
