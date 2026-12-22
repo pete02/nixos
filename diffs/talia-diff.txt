@@ -1,8 +1,4 @@
-<<< /nix/var/nix/profiles/system-120-link
->>> /nix/var/nix/profiles/system-121-link
-Version changes:
-[C.]  #1  config.kdl  <none> -> <none> x2
-Added packages:
-[A.]  #1  extra.kdl            <none>
-[A.]  #2  noctalia-extra.toml  <none>
-Closure size: 2285 -> 2288 (13 paths added, 10 paths removed, delta +3, disk usage +2.3KiB).
+<<< /nix/var/nix/profiles/system-121-link
+>>> /nix/var/nix/profiles/system-122-link
+No version or selection state changes.
+Closure size: 2288 -> 2288 (6 paths added, 6 paths removed, delta +0, disk usage -2.2KiB).

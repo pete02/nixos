@@ -46,7 +46,7 @@
   desktop.desktop = "talia-test";
   desktop.monitors = [
     {
-      output = "desc:Samsung Display Corp. 0x4156";
+      output = "eDP-1";
       mode = "1920x1080";
       bitdepth = 10;
     }

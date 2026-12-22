@@ -23,10 +23,6 @@
         "position x=${builtins.elemAt position 0} y=${builtins.elemAt position 1}"}
           scale 1
       }
-
-      workspace "${toString (entry.index + 1)}" {
-          open-on-output ${kdlString monitor.output}
-      }
     '')
     (lib.imap0 (index: monitor: {inherit index monitor;}) config.desktop.monitors);
 in {
