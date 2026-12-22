@@ -43,7 +43,7 @@ in {
     services.fprintd.enable = true;
     security.polkit.enable = true;
 
-    security.pam.services.login.fprintAuth = true;
+    security.pam.services.login.fprintAuth = false;
 
     environment.systemPackages = with pkgs; [
       via
