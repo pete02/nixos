@@ -53,3 +53,6 @@ builtin_ids = [ "kitty" ]
 directory="/home/pete/wallpapers"
 enabled=true
 fillMode = "crop"
+
+[lockscreen]
+fingerprint = false
