@@ -41,12 +41,7 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
 }
 
-output "eDP-1" {
-    mode "1920x1080@60"
-    scale 1
-    transform "normal"
-    position x=0 y=0
-}
+
 
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
@@ -151,40 +146,12 @@ window-rule {
     open-maximized true
 }
 
-// Open the Firefox picture-in-picture player as floating by default.
-window-rule {
-    // This app-id regular expression will work for both:
-    // - host Firefox (app-id is "firefox")
-    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-    open-floating true
-}
-
-
 
 workspace "c" {
 }
 workspace "b" {
 }
 workspace "a" {
-}
-
-window-rule {
-    match title="Firefox"
-    open-on-workspace "c"
-    open-maximized true
-}
-
-// Example: block out two password managers from screen capture.
-// (This example rule is commented out with a "/-" in front.)
-/-window-rule {
-    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
-    match app-id=r#"^org\.gnome\.World\.Secrets$"#
-
-    block-out-from "screen-capture"
-
-    // Use this instead if you want them visible on third-party screenshot tools.
-    // block-out-from "screencast"
 }
 
 // Example: enable rounded corners for all windows.

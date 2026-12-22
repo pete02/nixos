@@ -7,19 +7,40 @@
     ...
   }: let
     cfg = config.shells.niri;
+    toml = pkgs.formats.toml {};
 
-    # Empty when autoLock is off, so toggling it also removes the hook
+    # Each snippet is its own included file, so several can have a binds {} block
+    niriConfig = pkgs.writeText "config.kdl" (lib.concatMapStrings (file: ''
+        include "${file}"
+      '')
+      ([./config.kdl] ++ map (pkgs.writeText "extra.kdl") cfg.extraNiriConfig));
+
     autolockToml = pkgs.writeText "autolock.toml" (lib.optionalString cfg.autoLock ''
       [hooks]
       started = "noctalia msg session lock"
     '');
+
+    extraToml = toml.generate "noctalia-extra.toml" cfg.extraNoctaliaSettings;
   in {
     options.shells.niri = {
       enable = lib.mkEnableOption "Niri desktop";
+
       autoLock = lib.mkOption {
         type = lib.types.bool;
         default = true;
         description = "Lock the screen when Noctalia starts.";
+      };
+
+      extraNiriConfig = lib.mkOption {
+        type = lib.types.listOf lib.types.lines;
+        default = [];
+        description = "KDL snippets applied after the base niri config.";
+      };
+
+      extraNoctaliaSettings = lib.mkOption {
+        type = toml.type;
+        default = {};
+        description = "Noctalia settings applied over the base TOML.";
       };
     };
 
@@ -39,6 +60,8 @@
         sessionCommand = "${config.programs.niri.package}/bin/niri-session";
       };
 
+      security.pam.services.login.fprintAuth = false;
+
       xdg.portal = {
         extraPortals = [
           pkgs.xdg-desktop-portal-gtk
@@ -53,7 +76,7 @@
         };
       };
 
-      environment.etc."niri/config.kdl".source = ./config.kdl;
+      environment.etc."niri/config.kdl".source = niriConfig;
 
       systemd.tmpfiles.rules = let
         user = config.username;
@@ -62,6 +85,8 @@
         "d ${home}/.config/noctalia 0755 ${user} users -"
         "L+ ${home}/.config/noctalia/config.toml - - - - ${./noctalia.toml}"
         "L+ ${home}/.config/noctalia/autolock.toml - - - - ${autolockToml}"
+        # Named zz- so it's merged last
+        "L+ ${home}/.config/noctalia/zz-extra.toml - - - - ${extraToml}"
       ];
     };
   };
