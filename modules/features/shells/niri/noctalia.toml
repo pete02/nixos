@@ -50,9 +50,9 @@ wallpaper_scheme = "m3-content"
 builtin_ids = [ "kitty" ]
 
 [wallpaper]
-directory="/home/pete/wallpapers"
-enabled=true
-fillMode = "crop"
+enabled = true
+directory = "/home/pete/wallpapers"
+fill_mode = "crop"
 
-[hooks]
-started = "noctalia msg session lock"
+[wallpaper.default]
+path = "/home/pete/wallpapers/niight-dune.jpg"

@@ -33,7 +33,6 @@ in {
     shells = {
       common-tools = true;
       niri.enable = true;
-      niri.autoLogin = true;
     };
 
     common-tools.books = true;

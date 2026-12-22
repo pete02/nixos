@@ -7,10 +7,20 @@
     ...
   }: let
     cfg = config.shells.niri;
+
+    # Empty when autoLock is off, so toggling it also removes the hook
+    autolockToml = pkgs.writeText "autolock.toml" (lib.optionalString cfg.autoLock ''
+      [hooks]
+      started = "noctalia msg session lock"
+    '');
   in {
     options.shells.niri = {
       enable = lib.mkEnableOption "Niri desktop";
-      autoLogin = lib.mkEnableOption "automatic login into Niri";
+      autoLock = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Lock the screen when Noctalia starts.";
+      };
     };
 
     config = lib.mkIf cfg.enable {
@@ -25,12 +35,15 @@
       displayManager = {
         enable = true;
         backend = "greetd";
-        autoLogin = cfg.autoLogin;
+        autoLogin = true;
         sessionCommand = "${config.programs.niri.package}/bin/niri-session";
       };
 
       xdg.portal = {
-        extraPortals = [pkgs.xdg-desktop-portal-gtk];
+        extraPortals = [
+          pkgs.xdg-desktop-portal-gtk
+          pkgs.kdePackages.xdg-desktop-portal-kde
+        ];
         config.niri = {
           default = ["gnome" "gtk"];
           "org.freedesktop.impl.portal.FileChooser" = ["kde"];
@@ -48,6 +61,7 @@
       in [
         "d ${home}/.config/noctalia 0755 ${user} users -"
         "L+ ${home}/.config/noctalia/config.toml - - - - ${./noctalia.toml}"
+        "L+ ${home}/.config/noctalia/autolock.toml - - - - ${autolockToml}"
       ];
     };
   };
