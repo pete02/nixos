@@ -54,3 +54,5 @@ directory="/home/pete/wallpapers"
 enabled=true
 fillMode = "crop"
 
+[hooks]
+started = "noctalia msg session lock"
