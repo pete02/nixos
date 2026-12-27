@@ -38,14 +38,6 @@ jobs:
         experimental-features = nix-command flakes
         build-users-group =
     steps:
-      - name: Debug store
-        run: |
-          ls -l /opt/ci-tools || true
-          readlink -f /opt/ci-tools/etc/ssl/certs/ca-bundle.crt || true
-          ls -d /nix/store/*-ci-tools 2>&1 || true
-          echo "SSL_CERT_FILE=$SSL_CERT_FILE"
-      - name: Ensure CI tools are in the store
-        run: nix build /opt/ci-tools-flake#default --out-link /opt/ci-tools
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -154,9 +146,6 @@ jobs:
           curl --fail --silent --show-error \
             --netrc-file /tmp/netrc-attic \
             "$CACHE_STORE/nix-cache-info"
-
-      - name: Ensure CI tools are in the store
-        run: nix build /opt/ci-tools-flake#default --out-link /opt/ci-tools
 
       - name: aarch64 smoke test
         if: matrix.system == 'aarch64-linux'
@@ -268,9 +257,6 @@ jobs:
           curl --fail --silent --show-error \
             --netrc-file /tmp/netrc-attic \
             "$CACHE_STORE/nix-cache-info"
-
-      - name: Ensure CI tools are in the store
-        run: nix build /opt/ci-tools-flake#default --out-link /opt/ci-tools
 
       - name: Checkout
         uses: actions/checkout@v4
