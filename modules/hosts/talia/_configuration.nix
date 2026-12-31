@@ -14,7 +14,7 @@
     bluetooth = true;
     wifi = {
       enable = true;
-      backend = "wpa_supplicant";
+      backend = "iwd";
     };
     mDNS = true;
     wireguard.lappari = {
