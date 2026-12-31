@@ -12,7 +12,10 @@
   hostname = "talia";
   connectivity = {
     bluetooth = true;
-    wifi.enable = true;
+    wifi = {
+      enable = true;
+      backend = "wpa_supplicant";
+    };
     mDNS = true;
     wireguard.lappari = {
       endpoint = "lumilukko.com:13231";

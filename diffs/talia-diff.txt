@@ -1,4 +1,16 @@
-<<< /nix/var/nix/profiles/system-127-link
->>> /nix/var/nix/profiles/system-128-link
-No version or selection state changes.
-Closure size: 2280 -> 2280 (7 paths added, 7 paths removed, delta +0, disk usage +352B).
+<<< /nix/var/nix/profiles/system-128-link
+>>> /nix/var/nix/profiles/system-129-link
+Version changes:
+[C.]  #1  main.conf  <none> x2 -> <none>
+Added packages:
+[A.]  #1  X-Restart-Triggers-wpa_supplicant  <none>
+[A.]  #2  etc-wpa_supplicant-nixos.conf      <none>
+[A.]  #3  unit-script-wpa_supplicant-start   <none>
+[A.]  #4  unit-wpa_supplicant.service        <none>
+[A+]  #5  wpa_supplicant                     2.12.2
+Removed packages:
+[R.]  #1  X-Restart-Triggers-iwd  <none>
+[R-]  #2  iwd                     3.12, 3.12-doc, 3.12-man
+[R.]  #3  unit                    80-iwd.link
+[R.]  #4  unit-iwd.service        <none>
+Closure size: 2280 -> 2278 (35 paths added, 37 paths removed, delta -2, disk usage +1.7MiB).

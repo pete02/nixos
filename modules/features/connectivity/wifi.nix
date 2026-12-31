@@ -47,7 +47,6 @@
       };
 
       networking.wireless.iwd = {
-        enable = true;
         settings = {
           General.Country = "FI";
           Rank.BandModifier6GHz = 3.0;
