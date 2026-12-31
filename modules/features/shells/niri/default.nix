@@ -66,9 +66,11 @@
         extraPortals = [
           pkgs.xdg-desktop-portal-gtk
           pkgs.kdePackages.xdg-desktop-portal-kde
+          pkgs.xdg-desktop-portal-gnome
         ];
         config.niri = {
           default = ["gnome" "gtk"];
+          "org.freedesktop.impl.portal.ScreenCast" = ["gnome"];
           "org.freedesktop.impl.portal.FileChooser" = ["kde"];
           "org.freedesktop.impl.portal.Access" = ["gtk"];
           "org.freedesktop.impl.portal.Notification" = ["gtk"];
