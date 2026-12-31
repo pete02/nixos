@@ -1,21 +1,4 @@
-<<< /nix/var/nix/profiles/system-126-link
->>> /nix/var/nix/profiles/system-127-link
-Version changes:
-[U*]  #01  fastfetch            2.72.0, 2.72.0-man -> 2.73.1, 2.73.1-man
-[U.]  #02  fastfetch-unwrapped  2.72.0, 2.72.0-man -> 2.73.1, 2.73.1-man
-[U.]  #03  glycin-loaders       2.2.3 -> 2.2.6
-[U.]  #04  libcpuid             0.8.1 -> 0.8.2
-[C.]  #05  libdisplay-info      0.3.0, 0.4.0 x2 -> 0.4.0 x2
-[U.]  #06  libglycin            2.2.3 -> 2.2.6
-[U.]  #07  libglycin-gtk4       2.2.3 -> 2.2.6
-[U.]  #08  libgsf               1.14.60 -> 1.14.61
-[U.]  #09  nautilus             51.1 -> 51.2
-[U*]  #10  niri                 26.04, 26.04-doc -> 26.12, 26.12-doc
-[C.]  #11  nix-expr             2.35.6+1, 2.35.6+1-dev, 2.36.1+1 -> 2.34.9+2, 2.35.6+1, 2.35.6+1-dev, 2.36.1+1
-[C.]  #12  nix-fetchers         2.35.6+1, 2.35.6+1-dev, 2.36.1+1 -> 2.34.9+2, 2.35.6+1, 2.35.6+1-dev, 2.36.1+1
-[U.]  #13  nixos-system-talia   27.05.20261228.c4761e9 -> 27.05.20261229.0a961f2
-[U*]  #14  obsidian             1.15.1 -> 1.16.2
-[U.]  #15  squashfuse           0.6.5 -> 0.6.6
-Removed packages:
-[R.]  #1  libgnome-keyring  3.12.0
-Closure size: 2280 -> 2280 (140 paths added, 140 paths removed, delta +0, disk usage +11.0MiB).
+<<< /nix/var/nix/profiles/system-127-link
+>>> /nix/var/nix/profiles/system-128-link
+No version or selection state changes.
+Closure size: 2280 -> 2280 (7 paths added, 7 paths removed, delta +0, disk usage +352B).
