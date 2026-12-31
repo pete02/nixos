@@ -49,7 +49,12 @@ in {
       moonlight-qt
       whatsapp-electron
       hyprpolkitagent
+      gnome-network-displays
     ];
+    networking.firewall = {
+      allowedTCPPorts = [7236 7250];
+      trustedInterfaces = ["p2p-wl+"];
+    };
 
     dev = {
       enable = true;

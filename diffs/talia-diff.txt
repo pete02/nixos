@@ -1,4 +1,6 @@
-<<< /nix/var/nix/profiles/system-121-link
->>> /nix/var/nix/profiles/system-122-link
-No version or selection state changes.
-Closure size: 2288 -> 2288 (6 paths added, 6 paths removed, delta +0, disk usage -2.2KiB).
+<<< /nix/var/nix/profiles/system-125-link
+>>> /nix/var/nix/profiles/system-126-link
+Added packages:
+[A+]  #1  gnome-network-displays  0.99.0
+[A.]  #2  gst-rtsp-server         1.28.9
+Closure size: 2278 -> 2280 (18 paths added, 16 paths removed, delta +2, disk usage +1.9MiB).
