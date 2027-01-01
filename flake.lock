@@ -155,11 +155,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798766078,
-        "narHash": "sha256-SfuWBtLw0JkwGVFxpA1YRZu3oZxWspysRUZWw0Inv44=",
+        "lastModified": 1798800592,
+        "narHash": "sha256-53E/HQS2UdvJXAVDx3o9cqxRSChWsYS+pbjhEoMYVLA=",
         "owner": "hgaiser",
         "repo": "moonshine",
-        "rev": "7dd5f56c6027d3175770ca7b3532ac36433a82d8",
+        "rev": "4e25ff0afcd641f8d3a6cec61e2fd5108619dda5",
         "type": "github"
       },
       "original": {
